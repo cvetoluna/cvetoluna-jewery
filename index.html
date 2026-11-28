@@ -4,103 +4,320 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Цветолуна – Ръчно изработени гривни</title>
-<meta name="description" content="Красиви ръчно изработени гривни от Цветолуна.">
-<style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#fff9fc;color:#49354b}
-header{background:linear-gradient(120deg,#f7b7d7,#c9b8f5,#a9e6dc);padding:25px 15px;text-align:center}
-.logo img{width:100%;max-width:420px;height:auto;display:block;margin:0 auto;}
-header p{margin:8px 0}
-nav{padding:13px;text-align:center;background:#fff}
-nav a{color:#794b86;text-decoration:none;font-weight:bold;margin:0 10px}
-.hero{text-align:center;padding:40px 15px;background:#f9e8f3}
-.hero h1{font-size:30px;color:#824c91}
-.hero p{font-size:17px}
-button{border:0;border-radius:22px;padding:11px 18px;background:#a65bb4;color:white;font-weight:bold;cursor:pointer}
-button:hover{opacity:.85}
-section{padding:30px 15px;max-width:1100px;margin:auto}
-h2{text-align:center;color:#824c91}
-.sub{text-align:center;color:#806b82}
-.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
-.card{background:white;border-radius:16px;overflow:hidden;box-shadow:0 3px 12px #00000012;text-align:center;padding-bottom:17px}
-.photo{height:220px;background:#f6eaf4;display:flex;align-items:center;justify-content:center}
-.photo img{width:100%;height:100%;object-fit:contain}
-.info{padding:12px}
-.info h3{margin:8px 0;color:#70427b}
-.price{font-size:19px;font-weight:bold;color:#a04e91;margin:12px}
-.cartbox,.orderbox,.about{background:white;padding:20px;border-radius:16px;margin:15px auto;max-width:700px;box-shadow:0 3px 12px #00000010}
-.cart-line{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #eee}
-.remove{background:#d77b91;padding:6px 11px}
-input,select,textarea{width:100%;padding:12px;margin:7px 0 14px;border:1px solid #dec9df;border-radius:9px;font-size:16px}
-label{font-weight:bold}
-.total{font-size:22px;font-weight:bold;text-align:right;margin:18px 0;color:#8a4c91}
-footer{text-align:center;padding:25px;background:#f1dced;margin-top:30px}
-.small{font-size:13px;color:#806b82}
-@media(max-width:500px){.logo{font-size:34px}.hero h1{font-size:25px}}
 
-/* Нова тъмна тема на Цветолуна */
-body {background: #21152b;color: #f8eafa;}header {background: linear-gradient(120deg, #321b43, #51275e, #25203e);}nav {background: #30203b;}nav a {color: #f3b6e3;}.hero {background: linear-gradient(135deg, #382044, #57315e);}.hero h1, h2 {color: #f4b4df;}.sub {color: #d7bddb;}.card, .cartbox, .orderbox, .about {background: #382943;color: #fff0fb;border: 1px solid #76517e;}.info h3 {color: #f3b6e3;}.price {color: #ffd18b;}.photo {background: #251b30;}input, select, textarea {background: #291d34;color: white;border: 1px solid #90699a;}input::placeholder, textarea::placeholder {color: #c9afce;}footer {background: #30203b;color: #f8eafa;}.small {color: #d7bddb;}button {background: linear-gradient(120deg, #b45baf, #8051a5);}</style>
+<title>Цветолуна – Ръчно изработени бижута</title>
+<meta name="description" content="Ръчно изработени гривни и колиета от Цветолуна.">
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #21152b;
+  color: #f8eafa;
+}
+
+header {
+  background: linear-gradient(120deg, #321b43, #51275e, #25203e);
+  padding: 25px 15px;
+  text-align: center;
+}
+
+.logo img {
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  display: block;
+  margin: auto;
+}
+
+header p {
+  margin: 8px 0;
+}
+
+nav {
+  padding: 15px;
+  text-align: center;
+  background: #30203b;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+nav a {
+  color: #f3b6e3;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.hero {
+  text-align: center;
+  padding: 45px 15px;
+  background: linear-gradient(135deg, #382044, #57315e);
+}
+
+.hero h1 {
+  font-size: 30px;
+  color: #f4b4df;
+}
+
+.hero p {
+  font-size: 17px;
+}
+
+button {
+  border: 0;
+  border-radius: 22px;
+  padding: 11px 18px;
+  background: linear-gradient(120deg, #b45baf, #8051a5);
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  opacity: .85;
+}
+
+section {
+  padding: 30px 15px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+h2 {
+  text-align: center;
+  color: #f4b4df;
+}
+
+.sub {
+  text-align: center;
+  color: #d7bddb;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+}
+
+.card {
+  background: #382943;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 3px 12px #00000030;
+  text-align: center;
+  padding-bottom: 17px;
+  border: 1px solid #76517e;
+}
+
+.photo {
+  height: 220px;
+  background: #251b30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.info {
+  padding: 12px;
+}
+
+.info h3 {
+  margin: 8px 0;
+  color: #f3b6e3;
+}
+
+.price {
+  font-size: 19px;
+  font-weight: bold;
+  color: #ffd18b;
+  margin: 12px;
+}
+
+.cartbox,
+.orderbox,
+.about {
+  background: #382943;
+  color: #fff0fb;
+  border: 1px solid #76517e;
+  padding: 20px;
+  border-radius: 16px;
+  margin: 15px auto;
+  max-width: 700px;
+  box-shadow: 0 3px 12px #00000020;
+}
+
+.cart-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 0;
+  border-bottom: 1px solid #76517e;
+}
+
+.remove {
+  background: #d77b91;
+  padding: 6px 11px;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 12px;
+  margin: 7px 0 14px;
+  border: 1px solid #90699a;
+  border-radius: 9px;
+  font-size: 16px;
+  background: #291d34;
+  color: white;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #c9afce;
+}
+
+label {
+  font-weight: bold;
+}
+
+.total {
+  font-size: 22px;
+  font-weight: bold;
+  text-align: right;
+  margin: 18px 0;
+  color: #ffd18b;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  background: #30203b;
+  margin-top: 30px;
+}
+
+.small {
+  font-size: 13px;
+  color: #d7bddb;
+}
+
+@media(max-width:500px) {
+  .hero h1 {
+    font-size: 25px;
+  }
+
+  .products {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .photo {
+    height: 160px;
+  }
+
+  .card button {
+    font-size: 12px;
+    padding: 9px;
+  }
+
+  .cart-line {
+    flex-wrap: wrap;
+  }
+}
+</style>
 </head>
+
 <body>
 
 <header>
-  <div class="logo"><img src="images/logo.png" alt="Цветолуна"></div>
+  <div class="logo">
+    <img src="./images/logo.png" alt="Цветолуна">
+  </div>
   <p>Красота, създадена с любов</p>
-  <p>Ръчно изработени гривни</p>
+  <p>Ръчно изработени гривни и колиета</p>
 </header>
 
 <nav>
-  <a href="#products">Гривни</a>
+  <a href="#products">Гривни (73)</a>
+  <a href="#necklaces">Колиета (11)</a>
   <a href="#cart">Количка</a>
   <a href="#about">За нас</a>
 </nav>
 
 <div class="hero">
-  <h1>Открий своята гривна!</h1>
-  <p>Всяка гривна е направена с внимание и любов.</p>
-  <a href="#products"><button>Разгледай моделите</button></a>
+  <h1>Открий своето бижу!</h1>
+  <p>Всяко бижу е направено с внимание и любов.</p>
+  <a href="#products">
+    <button>Разгледай моделите</button>
+  </a>
 </div>
 
 <section id="products">
   <h2>🌷 Нашите гривни 🌷</h2>
-  <p class="sub">Гривни – 3,00 € за брой.</p>
+  <p class="sub">73 ръчно изработени гривни – 3,00 € за брой.</p>
   <div class="products" id="product-list"></div>
 </section>
 
 <section id="necklaces">
   <h2>🌙 Нашите колиета 🌙</h2>
-  <p class="sub">Колиета – 5,00 € за брой.</p>
+  <p class="sub">11 красиви колиета – 5,00 € за брой.</p>
   <div class="products" id="necklace-list"></div>
 </section>
+
 <section id="cart">
   <h2>🛒 Твоята количка</h2>
   <div class="cartbox">
     <div id="cart-items">Количката е празна.</div>
     <div class="total" id="cart-total">Общо: 0,00 €</div>
-    <a href="#order"><button type="button">Продължи към поръчка</button></a>
+    <a href="#order">
+      <button type="button">Продължи към поръчка</button>
+    </a>
   </div>
 </section>
 
 <section id="order">
   <h2>💌 Направи поръчка</h2>
+
   <div class="orderbox">
-    <form action="https://formsubmit.co/cvetoluna@gmail.com" method="POST" id="order-form">
-      <input type="hidden" name="_subject" value="Нова поръчка от Цветолуна">
+    <form action="https://formsubmit.co/cvetoluna@gmail.com"
+          method="POST" id="order-form">
+
+      <input type="hidden" name="_subject"
+             value="Нова поръчка от Цветолуна">
+
       <input type="hidden" name="_captcha" value="false">
       <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="_autoresponse" value="Благодарим за поръчката! Ще се свържем с Вас за потвърждение.">
-      <input type="hidden" name="Поръчани гривни" id="order-details">
-      <input type="hidden" name="Обща сума" id="order-total">
+
+      <input type="hidden" name="Поръчани продукти"
+             id="order-details">
+
+      <input type="hidden" name="Обща сума"
+             id="order-total">
 
       <label for="customer-name">Име и фамилия *</label>
-      <input id="customer-name" name="Име" required placeholder="Твоето име">
+      <input id="customer-name" name="Име"
+             required placeholder="Твоето име">
 
       <label for="customer-email">Имейл *</label>
-      <input id="customer-email" type="email" name="Имейл" required placeholder="Твоят имейл">
+      <input id="customer-email" type="email"
+             name="Имейл" required placeholder="Твоят имейл">
 
       <label for="customer-phone">Телефон *</label>
-      <input id="customer-phone" name="Телефон" required placeholder="Телефон за връзка">
+      <input id="customer-phone" name="Телефон"
+             required placeholder="Телефон за връзка">
 
       <label for="courier">Куриер *</label>
       <select id="courier" name="Куриер" required>
@@ -110,76 +327,111 @@ body {background: #21152b;color: #f8eafa;}header {background: linear-gradient(12
         <option>Доставка до адрес по уговорка</option>
       </select>
 
-      <label for="delivery-address">Адрес или офис на куриера *</label>
-      <textarea id="delivery-address" name="Адрес за доставка" required rows="3" placeholder="Град, адрес или офис"></textarea>
+      <label for="delivery-address">
+        Адрес или офис на куриера *
+      </label>
+
+      <textarea id="delivery-address"
+                name="Адрес за доставка"
+                required rows="3"
+                placeholder="Град, адрес или офис"></textarea>
 
       <label for="notes">Допълнителни бележки</label>
-      <textarea id="notes" name="Бележки" rows="3" placeholder="По желание"></textarea>
+      <textarea id="notes" name="Бележки"
+                rows="3" placeholder="По желание"></textarea>
 
       <button type="submit">Изпрати поръчката</button>
-      <p class="small">След изпращане ще получим заявката на имейла на магазина. Ще се свържем с теб за окончателно потвърждение. Автоматичният отговор зависи от активирането на услугата FormSubmit.</p>
+
+      <p class="small">
+        Ще се свържем с теб за потвърждение на поръчката.
+      </p>
     </form>
   </div>
 </section>
 
 <section id="about">
   <h2>🌙 За Цветолуна</h2>
+
   <div class="about">
     <p>Добре дошли в Цветолуна!</p>
-    <p>Тук ще откриете ръчно изработени гривни, създадени с много старание, настроение и любов. Всяка гривна е малко бижу, което може да направи деня ви по-цветен.</p>
-    <p>За въпроси и поръчки: <strong>cvetoluna@gmail.com</strong></p>
+
+    <p>
+      Тук ще откриете ръчно изработени гривни и колиета,
+      създадени с много старание, настроение и любов.
+      Всяко бижу е малка красота, която може да направи
+      деня ви по-цветен.
+    </p>
+
+    <p>
+      За въпроси и поръчки:
+      <strong>cvetoluna@gmail.com</strong>
+    </p>
   </div>
 </section>
 
 <footer>
   <strong>🌸 Цветолуна 🌸</strong>
-  <p>Ръчно изработени гривни с любов.</p>
+  <p>Ръчно изработени бижута с любов.</p>
   <p>© 2026 Цветолуна</p>
 </footer>
+
+<script>
 
 const products = [
   ...Array.from({length:73}, (_,i) => {
     const n = String(i+1).padStart(2,'0');
+
     return {
       id:`g${n}`,
       name:`Гривна – модел ${n}`,
       price:3,
-      image:`.images/grivna${n}.jpg`,
+      image:`./images/grivna${n}.jpg`,
       category:'Гривни'
     };
   }),
 
   ...Array.from({length:11}, (_,i) => {
     const n = String(i+1).padStart(2,'0');
+
     return {
       id:`k${n}`,
       name:`Колие – модел ${n}`,
       price:5,
-      image:`.images/kolie${n}.jpg`,
+      image:`./images/kolie${n}.jpg`,
       category:'Колиета'
     };
   })
 ];
 
 const cart = [];
+
 const $ = id => document.getElementById(id);
 
 products.forEach(p => {
+
   const e = document.createElement('article');
   e.className = 'card';
 
   e.innerHTML = `
     <div class="photo">
-      <img src="${p.image}" alt="${p.name}" loading="lazy"
-      onerror="this.style.display='none';this.parentElement.textContent='Снимката не е намерена'">
+      <img src="${p.image}"
+           alt="${p.name}"
+           loading="lazy"
+           onerror="this.style.display='none';this.parentElement.textContent='Снимката не е качена'">
     </div>
+
     <div class="info">
       <h3>${p.name}</h3>
-      <div class="price">${p.price.toFixed(2).replace('.',',')} € / брой</div>
+
+      <div class="price">
+        ${p.price.toFixed(2).replace('.',',')} € / брой
+      </div>
+
       <button type="button" class="add-to-cart">
         Добави в количката
       </button>
-    </div>`;
+    </div>
+  `;
 
   const target = p.category === 'Гривни'
     ? $('product-list')
@@ -189,33 +441,46 @@ products.forEach(p => {
 
   e.querySelector('.add-to-cart')
     .addEventListener('click', () => addToCart(p));
+
 });
 
 function addToCart(product) {
+
   const found = cart.find(item => item.id === product.id);
 
-  if(found) found.quantity++;
-  else cart.push({...product, quantity:1});
+  if(found) {
+    found.quantity++;
+  } else {
+    cart.push({...product, quantity:1});
+  }
 
   renderCart();
 }
 
 function removeFromCart(id) {
+
   const index = cart.findIndex(item => item.id === id);
 
-  if(index !== -1) cart.splice(index,1);
+  if(index !== -1) {
+    cart.splice(index,1);
+  }
 
   renderCart();
 }
 
 function renderCart() {
+
   const container = $('cart-items');
   container.innerHTML = '';
 
   if(cart.length === 0) {
+
     container.textContent = 'Количката е празна.';
+
   } else {
+
     cart.forEach(item => {
+
       const line = document.createElement('div');
       line.className = 'cart-line';
 
@@ -223,10 +488,12 @@ function renderCart() {
 
       name.textContent =
         `${item.name} × ${item.quantity} – ${
-          (item.price * item.quantity).toFixed(2).replace('.',',')
+          (item.price * item.quantity)
+          .toFixed(2).replace('.',',')
         } €`;
 
       const remove = document.createElement('button');
+
       remove.type = 'button';
       remove.className = 'remove';
       remove.textContent = 'Премахни';
@@ -237,7 +504,9 @@ function renderCart() {
 
       line.append(name,remove);
       container.append(line);
+
     });
+
   }
 
   const total = cart.reduce(
@@ -249,9 +518,13 @@ function renderCart() {
 }
 
 $('order-form').addEventListener('submit',function(event) {
+
   if(cart.length === 0) {
+
     event.preventDefault();
+
     alert('Моля, добави поне един продукт в количката.');
+
     return;
   }
 
@@ -266,10 +539,13 @@ $('order-form').addEventListener('submit',function(event) {
   );
 
   $('order-details').value = details;
+
   $('order-total').value =
     total.toFixed(2).replace('.',',') + ' €';
+
 });
-  
+
+</script>
 
 </body>
 </html>
