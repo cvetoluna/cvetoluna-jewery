@@ -64,10 +64,15 @@ body {background: #21152b;color: #f8eafa;}header {background: linear-gradient(12
 
 <section id="products">
   <h2>🌷 Нашите гривни 🌷</h2>
-  <p class="sub">Избери своя любим модел. Всички гривни са по 3,00 €.</p>
+  <p class="sub">Гривни – 3,00 € за брой.</p>
   <div class="products" id="product-list"></div>
 </section>
 
+<section id="necklaces">
+  <h2>🌙 Нашите колиета 🌙</h2>
+  <p class="sub">Колиета – 5,00 € за брой.</p>
+  <div class="products" id="necklace-list"></div>
+</section>
 <section id="cart">
   <h2>🛒 Твоята количка</h2>
   <div class="cartbox">
@@ -132,9 +137,7 @@ body {background: #21152b;color: #f8eafa;}header {background: linear-gradient(12
   <p>© 2026 Цветолуна</p>
 </footer>
 
-<script>
-const products = Array.from({length:31}, (_,i) => {
-  const products = [
+const products = [
   ...Array.from({length:73}, (_,i) => {
     const n = String(i+1).padStart(2,'0');
     return {
@@ -164,6 +167,7 @@ const $ = id => document.getElementById(id);
 products.forEach(p => {
   const e = document.createElement('article');
   e.className = 'card';
+
   e.innerHTML = `
     <div class="photo">
       <img src="${p.image}" alt="${p.name}" loading="lazy"
@@ -171,31 +175,44 @@ products.forEach(p => {
     </div>
     <div class="info">
       <h3>${p.name}</h3>
-      <div class="price">3,00 € / брой</div>
-      <button type="button" class="add-to-cart">Добави в количката</button>
+      <div class="price">${p.price.toFixed(2).replace('.',',')} € / брой</div>
+      <button type="button" class="add-to-cart">
+        Добави в количката
+      </button>
     </div>`;
-  e.querySelector('.add-to-cart').addEventListener('click', () => addToCart(p));
-  $('product-list').append(e);
+
+  const target = p.category === 'Гривни'
+    ? $('product-list')
+    : $('necklace-list');
+
+  target.append(e);
+
+  e.querySelector('.add-to-cart')
+    .addEventListener('click', () => addToCart(p));
 });
 
-function addToCart(product){
+function addToCart(product) {
   const found = cart.find(item => item.id === product.id);
+
   if(found) found.quantity++;
-  else cart.push({...product,quantity:1});
+  else cart.push({...product, quantity:1});
+
   renderCart();
 }
 
-function removeFromCart(id){
+function removeFromCart(id) {
   const index = cart.findIndex(item => item.id === id);
+
   if(index !== -1) cart.splice(index,1);
+
   renderCart();
 }
 
-function renderCart(){
+function renderCart() {
   const container = $('cart-items');
   container.innerHTML = '';
 
-  if(cart.length === 0){
+  if(cart.length === 0) {
     container.textContent = 'Количката е празна.';
   } else {
     cart.forEach(item => {
@@ -203,40 +220,56 @@ function renderCart(){
       line.className = 'cart-line';
 
       const name = document.createElement('span');
-      name.textContent = `${item.name} × ${item.quantity} – ${(item.price*item.quantity).toFixed(2).replace('.',',')} €`;
+
+      name.textContent =
+        `${item.name} × ${item.quantity} – ${
+          (item.price * item.quantity).toFixed(2).replace('.',',')
+        } €`;
 
       const remove = document.createElement('button');
       remove.type = 'button';
       remove.className = 'remove';
       remove.textContent = 'Премахни';
-      remove.addEventListener('click',() => removeFromCart(item.id));
+
+      remove.addEventListener('click', () =>
+        removeFromCart(item.id)
+      );
 
       line.append(name,remove);
       container.append(line);
     });
   }
 
-  const total = cart.reduce((sum,item) => sum + item.price*item.quantity,0);
-  $('cart-total').textContent = `Общо: ${total.toFixed(2).replace('.',',')} €`;
+  const total = cart.reduce(
+    (sum,item) => sum + item.price * item.quantity,0
+  );
+
+  $('cart-total').textContent =
+    `Общо: ${total.toFixed(2).replace('.',',')} €`;
 }
 
-$('order-form').addEventListener('submit',function(event){
-  if(cart.length === 0){
+$('order-form').addEventListener('submit',function(event) {
+  if(cart.length === 0) {
     event.preventDefault();
-    alert('Моля, добави поне една гривна в количката.');
+    alert('Моля, добави поне един продукт в количката.');
     return;
   }
 
   const details = cart.map(item =>
-    `${item.name} – ${item.quantity} бр. × 3,00 €`
+    `${item.name} (${item.category}) – ${item.quantity} бр. × ${
+      item.price.toFixed(2).replace('.',',')
+    } €`
   ).join('\n');
 
-  const total = cart.reduce((sum,item) => sum + item.price*item.quantity,0);
+  const total = cart.reduce(
+    (sum,item) => sum + item.price * item.quantity,0
+  );
 
   $('order-details').value = details;
-  $('order-total').value = total.toFixed(2).replace('.',',') + ' €';
+  $('order-total').value =
+    total.toFixed(2).replace('.',',') + ' €';
 });
-</script>
+  
 
 </body>
 </html>
