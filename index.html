@@ -511,7 +511,36 @@ const products = [
 ];
 
 const cart = [];
+const imageModal = $('image-modal');
+const modalImage = $('modal-image');
+const closeModal = $('image-modal-close');
 
+function openImage(src, alt) {
+  modalImage.src = src;
+  modalImage.alt = alt;
+  imageModal.classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeImage() {
+  imageModal.classList.remove('active');
+  modalImage.src = '';
+  document.body.style.overflow = '';
+}
+
+closeModal.addEventListener('click', closeImage);
+
+imageModal.addEventListener('click', function(event) {
+  if(event.target === imageModal) {
+    closeImage();
+  }
+});
+
+document.addEventListener('keydown', function(event) {
+  if(event.key === 'Escape') {
+    closeImage();
+  }
+});
 const $ = id => document.getElementById(id);
 
 
