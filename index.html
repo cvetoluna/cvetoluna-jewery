@@ -517,31 +517,35 @@ function renderCart() {
     `Общо: ${total.toFixed(2).replace('.',',')} €`;
 }
 
-$('order-form').addEventListener('submit',function(event) {
+$('order-form').addEventListener('submit', function(event) {
 
   if(cart.length === 0) {
-
     event.preventDefault();
-
     alert('Моля, добави поне един продукт в количката.');
-
     return;
   }
 
   const details = cart.map(item =>
     `${item.name} (${item.category}) – ${item.quantity} бр. × ${
       item.price.toFixed(2).replace('.',',')
+    } € = ${
+      (item.price * item.quantity).toFixed(2).replace('.',',')
     } €`
   ).join('\n');
 
   const total = cart.reduce(
-    (sum,item) => sum + item.price * item.quantity,0
+    (sum, item) => sum + item.price * item.quantity, 0
   );
 
   $('order-details').value = details;
 
   $('order-total').value =
     total.toFixed(2).replace('.',',') + ' €';
+
+  const submitButton = this.querySelector('button[type="submit"]');
+
+  submitButton.disabled = true;
+  submitButton.textContent = 'Изпращане...';
 
 });
 
