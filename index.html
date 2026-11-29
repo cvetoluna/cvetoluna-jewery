@@ -5,491 +5,218 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Цветолуна | Елегантни ръчно изработени бижута</title>
-<meta name="description" content="Открий красиви ръчно изработени гривни и колиета от Цветолуна.">
+<title>Цветолуна – Ръчно изработени бижута</title>
+<meta name="description" content="Ръчно изработени гривни и колиета от Цветолуна.">
 
 <style>
-:root {
-  --bg: #171116;
-  --surface: #241a21;
-  --surface-light: #30232c;
-  --wine: #5b303e;
-  --gold: #c9a46c;
-  --gold-light: #ead2a7;
-  --cream: #f5eee5;
-  --muted: #c0aeb6;
-  --border: #59414c;
-  --danger: #c87985;
-}
-
 * {
   box-sizing: border-box;
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
 body {
   margin: 0;
-  font-family: Georgia, "Times New Roman", serif;
-  background: var(--bg);
-  color: var(--cream);
-}
-
-button, input, select, textarea {
-  font: inherit;
-}
-
-button {
-  cursor: pointer;
+  font-family: Arial, sans-serif;
+  background: #21152b;
+  color: #f8eafa;
 }
 
 header {
-  background: linear-gradient(135deg, #26151e, #492936, #241720);
+  background: linear-gradient(120deg, #321b43, #51275e, #25203e);
+  padding: 25px 15px;
   text-align: center;
-  padding: 22px 15px;
-  border-bottom: 1px solid var(--border);
 }
 
 .logo img {
-  display: block;
   width: 100%;
-  max-width: 360px;
+  max-width: 420px;
   height: auto;
+  display: block;
   margin: auto;
 }
 
-.tagline {
-  color: var(--gold-light);
-  letter-spacing: 2px;
-  font-size: 13px;
-  text-transform: uppercase;
+header p {
+  margin: 8px 0;
 }
 
 nav {
-  background: #21171e;
-  padding: 16px 10px;
+  padding: 15px;
+  text-align: center;
+  background: #30203b;
   display: flex;
   justify-content: center;
-  align-items: center;
-  gap: 25px;
   flex-wrap: wrap;
-  position: sticky;
-  top: 0;
-  z-index: 20;
-  border-bottom: 1px solid var(--border);
+  gap: 18px;
 }
 
 nav a {
+  color: #f3b6e3;
   text-decoration: none;
-  color: var(--cream);
-  font-size: 14px;
-  transition: color .2s;
-}
-
-nav a:hover {
-  color: var(--gold);
-}
-
-.cart-link {
-  color: var(--gold-light);
+  font-weight: bold;
 }
 
 .hero {
-  min-height: 370px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
   text-align: center;
-  padding: 55px 20px;
-  background:
-    radial-gradient(ellipse at center, #573441 0%, #301c27 55%, #1a1319 100%);
-}
-
-.hero .eyebrow {
-  color: var(--gold);
-  letter-spacing: 4px;
-  font-size: 12px;
-  text-transform: uppercase;
+  padding: 45px 15px;
+  background: linear-gradient(135deg, #382044, #57315e);
 }
 
 .hero h1 {
-  font-size: clamp(32px, 6vw, 55px);
-  font-weight: normal;
-  color: var(--gold-light);
-  margin: 18px 0;
+  font-size: 30px;
+  color: #f4b4df;
 }
 
 .hero p {
-  color: #e4d4d8;
-  max-width: 550px;
-  line-height: 1.8;
+  font-size: 17px;
 }
 
-.primary-btn,
-.add-btn {
-  background: linear-gradient(135deg, #d6b47c, #a77c49);
-  color: #241720;
+button {
   border: 0;
-  border-radius: 30px;
-  padding: 13px 25px;
+  border-radius: 22px;
+  padding: 11px 18px;
+  background: linear-gradient(120deg, #b45baf, #8051a5);
+  color: white;
   font-weight: bold;
-  transition: transform .2s, filter .2s;
+  cursor: pointer;
 }
 
-.primary-btn:hover,
-.add-btn:hover {
-  transform: translateY(-2px);
-  filter: brightness(1.1);
+button:hover {
+  opacity: .85;
 }
 
 section {
-  max-width: 1200px;
+  padding: 30px 15px;
+  max-width: 1100px;
   margin: auto;
-  padding: 55px 20px;
-  scroll-margin-top: 75px;
 }
 
-.section-title {
+h2 {
   text-align: center;
-  color: var(--gold-light);
-  font-size: 32px;
-  font-weight: normal;
-  margin-bottom: 10px;
+  color: #f4b4df;
 }
 
-.section-subtitle {
+.sub {
   text-align: center;
-  color: var(--muted);
-  margin: 0 0 30px;
-  line-height: 1.6;
-}
-
-.section-line {
-  width: 65px;
-  height: 2px;
-  background: var(--gold);
-  margin: 18px auto 25px;
-}
-
-.toolbar {
-  max-width: 700px;
-  margin: 0 auto 30px;
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-  justify-content: center;
-}
-
-.search-wrap {
-  flex: 1 1 240px;
-}
-
-.search-wrap input {
-  width: 100%;
-}
-
-input, select, textarea {
-  background: #211820;
-  color: var(--cream);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 13px;
-  width: 100%;
-  outline: none;
-}
-
-input:focus, select:focus, textarea:focus {
-  border-color: var(--gold);
-}
-
-input::placeholder, textarea::placeholder {
-  color: #a995a0;
-}
-
-.secondary-btn {
-  background: transparent;
-  color: var(--gold-light);
-  border: 1px solid var(--gold);
-  border-radius: 25px;
-  padding: 11px 17px;
-}
-
-.secondary-btn.active {
-  background: var(--gold);
-  color: #241720;
+  color: #d7bddb;
 }
 
 .products {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-  gap: 22px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
 }
 
 .card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 13px;
+  background: #382943;
+  border-radius: 16px;
   overflow: hidden;
+  box-shadow: 0 3px 12px #00000030;
   text-align: center;
-  position: relative;
-  transition: transform .25s, border-color .25s;
-}
-
-.card:hover {
-  transform: translateY(-5px);
-  border-color: var(--gold);
+  padding-bottom: 17px;
+  border: 1px solid #76517e;
 }
 
 .photo {
-  height: 240px;
-  background: linear-gradient(145deg, #352630, #1d171d);
-  position: relative;
+  height: 220px;
+  background: #251b30;
   display: flex;
-  justify-content: center;
   align-items: center;
-  overflow: hidden;
+  justify-content: center;
 }
 
 .photo img {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  cursor: zoom-in;
-  transition: transform .3s;
-}
-
-.photo img:hover {
-  transform: scale(1.04);
-}
-
-.photo-placeholder {
-  color: var(--muted);
-  font-family: Arial, sans-serif;
-  font-size: 13px;
-  padding: 15px;
-  text-align: center;
-}
-
-.favorite-btn {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  z-index: 2;
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  border: 1px solid #806273;
-  background: #211820e8;
-  color: white;
-  font-size: 21px;
-  padding: 0;
-}
-
-.favorite-btn.selected {
-  color: #ed8ca4;
-  border-color: #ed8ca4;
 }
 
 .info {
-  padding: 15px 12px 20px;
+  padding: 12px;
 }
 
 .info h3 {
-  color: var(--cream);
-  font-size: 17px;
-  font-weight: normal;
-  margin: 5px 0 10px;
+  margin: 8px 0;
+  color: #f3b6e3;
 }
 
 .price {
-  color: var(--gold-light);
-  font-size: 20px;
-  margin: 12px 0 15px;
+  font-size: 19px;
+  font-weight: bold;
+  color: #ffd18b;
+  margin: 12px;
 }
 
-.add-btn {
-  width: 100%;
-  max-width: 190px;
-  padding: 11px 12px;
-  font-size: 13px;
-}
-
-.empty-message {
-  grid-column: 1 / -1;
-  text-align: center;
-  color: var(--muted);
-  padding: 35px 10px;
-  border: 1px dashed var(--border);
-  border-radius: 12px;
-}
-
-.cartbox, .orderbox, .about {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 24px;
-  max-width: 760px;
-  margin: 20px auto;
+.cartbox,
+.orderbox,
+.about {
+  background: #382943;
+  color: #fff0fb;
+  border: 1px solid #76517e;
+  padding: 20px;
+  border-radius: 16px;
+  margin: 15px auto;
+  max-width: 700px;
+  box-shadow: 0 3px 12px #00000020;
 }
 
 .cart-line {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 12px;
-  padding: 14px 0;
-  border-bottom: 1px solid var(--border);
-}
-
-.cart-product {
-  flex: 1;
-  line-height: 1.6;
-}
-
-.cart-product small {
-  color: var(--muted);
-  display: block;
-}
-
-.quantity-controls {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-}
-
-.quantity-controls button {
-  background: var(--surface-light);
-  color: var(--gold-light);
-  border: 1px solid var(--border);
-  border-radius: 50%;
-  width: 30px;
-  height: 30px;
+  gap: 10px;
+  padding: 9px 0;
+  border-bottom: 1px solid #76517e;
 }
 
 .remove {
-  background: transparent;
-  color: var(--danger);
-  border: 0;
-  font-size: 13px;
+  background: #d77b91;
+  padding: 6px 11px;
 }
 
-.total {
-  text-align: right;
-  font-size: 25px;
-  color: var(--gold-light);
-  margin: 22px 0;
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 12px;
+  margin: 7px 0 14px;
+  border: 1px solid #90699a;
+  border-radius: 9px;
+  font-size: 16px;
+  background: #291d34;
+  color: white;
 }
 
-.cart-actions {
-  text-align: right;
-}
-
-.cart-count {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--gold);
-  color: #241720;
-  border-radius: 50%;
-  min-width: 20px;
-  height: 20px;
-  font-size: 11px;
-  margin-left: 4px;
-  padding: 2px;
+input::placeholder,
+textarea::placeholder {
+  color: #c9afce;
 }
 
 label {
-  display: block;
-  margin: 12px 0 5px;
-  color: var(--gold-light);
+  font-weight: bold;
 }
 
-form button {
-  margin-top: 15px;
-}
-
-.small {
-  font-family: Arial, sans-serif;
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.6;
-}
-
-.about {
-  line-height: 1.9;
-  color: #e4d6dc;
+.total {
+  font-size: 22px;
+  font-weight: bold;
+  text-align: right;
+  margin: 18px 0;
+  color: #ffd18b;
 }
 
 footer {
   text-align: center;
-  background: #21171e;
-  padding: 35px 15px;
-  margin-top: 35px;
-  border-top: 1px solid var(--border);
-  color: var(--muted);
+  padding: 25px;
+  background: #30203b;
+  margin-top: 30px;
 }
 
-footer strong {
-  color: var(--gold-light);
-  font-size: 22px;
+.small {
+  font-size: 13px;
+  color: #d7bddb;
 }
 
-.modal {
-  display: none;
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  background: #100b10ed;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-}
-
-.modal.open {
-  display: flex;
-}
-
-.modal-content {
-  position: relative;
-  max-width: 700px;
-  width: 100%;
-  text-align: center;
-}
-
-.modal-content img {
-  max-width: 100%;
-  max-height: 75vh;
-  object-fit: contain;
-  border-radius: 12px;
-}
-
-.modal-close {
-  position: absolute;
-  top: -40px;
-  right: 0;
-  background: var(--gold);
-  color: #241720;
-  border: 0;
-  border-radius: 50%;
-  width: 35px;
-  height: 35px;
-  font-size: 22px;
-}
-
-@media(max-width:600px) {
-  nav {
-    gap: 13px;
-  }
-
-  nav a {
-    font-size: 12px;
-  }
-
-  section {
-    padding: 40px 13px;
+@media(max-width:500px) {
+  .hero h1 {
+    font-size: 25px;
   }
 
   .products {
@@ -498,36 +225,16 @@ footer strong {
   }
 
   .photo {
-    height: 165px;
+    height: 160px;
   }
 
-  .info {
-    padding: 10px 7px 15px;
-  }
-
-  .info h3 {
-    font-size: 14px;
-  }
-
-  .price {
-    font-size: 17px;
-  }
-
-  .add-btn {
-    font-size: 11px;
-    padding: 10px 5px;
-  }
-
-  .cartbox, .orderbox, .about {
-    padding: 15px;
+  .card button {
+    font-size: 12px;
+    padding: 9px;
   }
 
   .cart-line {
     flex-wrap: wrap;
-  }
-
-  .hero h1 {
-    font-size: 32px;
   }
 }
 </style>
@@ -539,95 +246,50 @@ footer strong {
   <div class="logo">
     <img src="./images/logo.png" alt="Цветолуна">
   </div>
-  <p class="tagline">Красота, създадена с любов</p>
+  <p>Красота, създадена с любов</p>
+  <p>Ръчно изработени гривни и колиета</p>
 </header>
 
 <nav>
-  <a href="#products">Гривни</a>
-  <a href="#necklaces">Колиета</a>
-  <a href="#favorites">Любими ♥</a>
-  <a href="#cart" class="cart-link">
-    Количка <span class="cart-count" id="cart-count">0</span>
-  </a>
+  <a href="#products">Гривни (73)</a>
+  <a href="#necklaces">Колиета (11)</a>
+  <a href="#cart">Количка</a>
   <a href="#about">За нас</a>
 </nav>
 
 <div class="hero">
-  <span class="eyebrow">Cvetoluna Jewelry</span>
-  <h1>Бижута с душа и характер</h1>
-  <p>
-    Открий красотата на ръчно изработените бижута.
-    Малки детайли, които правят голяма разлика.
-  </p>
+  <h1>Открий своето бижу!</h1>
+  <p>Всяко бижу е направено с внимание и любов.</p>
   <a href="#products">
-    <button class="primary-btn">Открий колекцията</button>
+    <button>Разгледай моделите</button>
   </a>
 </div>
 
 <section id="products">
-  <h2 class="section-title">Колекция гривни</h2>
-  <div class="section-line"></div>
-  <p class="section-subtitle">
-    73 специални модела · 3,00 € за брой
-  </p>
-
-  <div class="toolbar">
-    <div class="search-wrap">
-      <input id="search-input"
-             type="search"
-             placeholder="Търси бижу по име или номер...">
-    </div>
-    <button class="secondary-btn" id="favorites-filter"
-            type="button">♥ Само любими</button>
-  </div>
-
+  <h2>🌷 Нашите гривни 🌷</h2>
+  <p class="sub">73 ръчно изработени гривни – 3,00 € за брой.</p>
   <div class="products" id="product-list"></div>
 </section>
 
 <section id="necklaces">
-  <h2 class="section-title">Колекция колиета</h2>
-  <div class="section-line"></div>
-  <p class="section-subtitle">
-    11 елегантни модела · 5,00 € за брой
-  </p>
+  <h2>🌙 Нашите колиета 🌙</h2>
+  <p class="sub">11 красиви колиета – 5,00 € за брой.</p>
   <div class="products" id="necklace-list"></div>
 </section>
 
-<section id="favorites">
-  <h2 class="section-title">Твоите любими бижута</h2>
-  <div class="section-line"></div>
-  <p class="section-subtitle">
-    Запазените от теб модели
-  </p>
-  <div class="products" id="favorites-list"></div>
-</section>
-
 <section id="cart">
-  <h2 class="section-title">Твоята количка</h2>
-  <div class="section-line"></div>
-
+  <h2>🛒 Твоята количка</h2>
   <div class="cartbox">
     <div id="cart-items">Количката е празна.</div>
     <div class="total" id="cart-total">Общо: 0,00 €</div>
-    <div class="cart-actions">
-      <a href="#order">
-        <button class="primary-btn" type="button">
-          Продължи към поръчка
-        </button>
-      </a>
-    </div>
-    <p class="small">
-      Цената на доставката се уточнява допълнително.
-    </p>
+    <a href="#order">
+      <button type="button">Продължи към поръчка</button>
+    </a>
   </div>
 </section>
 
 <section id="order">
-  <h2 class="section-title">Завърши своята поръчка</h2>
-  <div class="section-line"></div>
-  <p class="section-subtitle">
-    Попълни данните за доставка и ще се свържем с теб.
-  </p>
+  <h2>💌 Направи поръчка</h2>
 
   <div class="orderbox">
     <form action="https://formsubmit.co/cvetoluna@gmail.com"
@@ -635,11 +297,13 @@ footer strong {
 
       <input type="hidden" name="_subject"
              value="Нова поръчка от Цветолуна">
+
       <input type="hidden" name="_captcha" value="false">
       <input type="hidden" name="_template" value="table">
 
       <input type="hidden" name="Поръчани продукти"
              id="order-details">
+
       <input type="hidden" name="Обща сума"
              id="order-total">
 
@@ -648,12 +312,12 @@ footer strong {
              required placeholder="Твоето име">
 
       <label for="customer-email">Имейл *</label>
-      <input id="customer-email" name="Имейл"
-             type="email" required placeholder="Твоят имейл">
+      <input id="customer-email" type="email"
+             name="Имейл" required placeholder="Твоят имейл">
 
       <label for="customer-phone">Телефон *</label>
       <input id="customer-phone" name="Телефон"
-             type="tel" required placeholder="Телефон за връзка">
+             required placeholder="Телефон за връзка">
 
       <label for="courier">Куриер *</label>
       <select id="courier" name="Куриер" required>
@@ -666,38 +330,38 @@ footer strong {
       <label for="delivery-address">
         Адрес или офис на куриера *
       </label>
+
       <textarea id="delivery-address"
                 name="Адрес за доставка"
-                rows="3" required
+                required rows="3"
                 placeholder="Град, адрес или офис"></textarea>
 
       <label for="notes">Допълнителни бележки</label>
       <textarea id="notes" name="Бележки"
                 rows="3" placeholder="По желание"></textarea>
 
-      <button class="primary-btn" type="submit">
-        Изпрати поръчката
-      </button>
+      <button type="submit">Изпрати поръчката</button>
 
       <p class="small">
-        Ще получим заявката и ще се свържем с теб за потвърждение.
-        Автоматичният отговор зависи от активирането на FormSubmit.
+        Ще се свържем с теб за потвърждение на поръчката.
       </p>
     </form>
   </div>
 </section>
 
 <section id="about">
-  <h2 class="section-title">За Цветолуна</h2>
-  <div class="section-line"></div>
+  <h2>🌙 За Цветолуна</h2>
 
   <div class="about">
     <p>Добре дошли в Цветолуна!</p>
+
     <p>
       Тук ще откриете ръчно изработени гривни и колиета,
-      създадени с внимание към всеки детайл.
-      Вярваме, че всяко бижу носи своя история и красота.
+      създадени с много старание, настроение и любов.
+      Всяко бижу е малка красота, която може да направи
+      деня ви по-цветен.
     </p>
+
     <p>
       За въпроси и поръчки:
       <strong>cvetoluna@gmail.com</strong>
@@ -706,26 +370,17 @@ footer strong {
 </section>
 
 <footer>
-  <strong>🌙 Цветолуна 🌙</strong>
+  <strong>🌸 Цветолуна 🌸</strong>
   <p>Ръчно изработени бижута с любов.</p>
   <p>© 2026 Цветолуна</p>
 </footer>
 
-<!-- Прозорец за увеличаване на снимки -->
-<div class="modal" id="image-modal"
-     role="dialog" aria-modal="true"
-     aria-label="Увеличена снимка">
-  <div class="modal-content">
-    <button class="modal-close" id="modal-close"
-            type="button" aria-label="Затвори">×</button>
-    <img id="modal-image" src="" alt="Увеличено бижу">
-  </div>
-</div>
-
 <script>
+
 const products = [
   ...Array.from({length:73}, (_,i) => {
     const n = String(i+1).padStart(2,'0');
+
     return {
       id:`g${n}`,
       name:`Гривна – модел ${n}`,
@@ -737,6 +392,7 @@ const products = [
 
   ...Array.from({length:11}, (_,i) => {
     const n = String(i+1).padStart(2,'0');
+
     return {
       id:`k${n}`,
       name:`Колие – модел ${n}`,
@@ -748,194 +404,51 @@ const products = [
 ];
 
 const cart = [];
+
 const $ = id => document.getElementById(id);
 
-let favorites = [];
-let favoritesOnly = false;
+products.forEach(p => {
 
-try {
-  favorites = JSON.parse(
-    localStorage.getItem('cvetoluna-favorites') || '[]'
-  );
-  if (!Array.isArray(favorites)) favorites = [];
-} catch {
-  favorites = [];
-}
+  const e = document.createElement('article');
+  e.className = 'card';
 
-function saveFavorites() {
-  try {
-    localStorage.setItem(
-      'cvetoluna-favorites',
-      JSON.stringify(favorites)
-    );
-  } catch {
-    // Любимите остават достъпни до затваряне на страницата.
-  }
-}
-
-function money(value) {
-  return value.toFixed(2).replace('.',',') + ' €';
-}
-
-function renderProducts() {
-  const search = $('search-input').value
-    .trim().toLowerCase();
-
-  $('product-list').innerHTML = '';
-  $('necklace-list').innerHTML = '';
-
-  let braceletCount = 0;
-  let necklaceCount = 0;
-
-  products.forEach(p => {
-    const matchesSearch =
-      p.name.toLowerCase().includes(search) ||
-      p.category.toLowerCase().includes(search) ||
-      p.id.toLowerCase().includes(search);
-
-    const matchesFavorites =
-      !favoritesOnly || favorites.includes(p.id);
-
-    if (!matchesSearch || !matchesFavorites) return;
-
-    const card = createProductCard(p);
-
-    if (p.category === 'Гривни') {
-      $('product-list').append(card);
-      braceletCount++;
-    } else {
-      $('necklace-list').append(card);
-      necklaceCount++;
-    }
-  });
-
-  if (braceletCount === 0) {
-    $('product-list').innerHTML =
-      '<div class="empty-message">Няма намерени гривни.</div>';
-  }
-
-  if (necklaceCount === 0) {
-    $('necklace-list').innerHTML =
-      '<div class="empty-message">Няма намерени колиета.</div>';
-  }
-
-  $('favorites-filter').classList.toggle(
-    'active', favoritesOnly
-  );
-}
-
-function createProductCard(p) {
-  const card = document.createElement('article');
-  card.className = 'card';
-
-  const isFavorite = favorites.includes(p.id);
-
-  card.innerHTML = `
+  e.innerHTML = `
     <div class="photo">
       <img src="${p.image}"
            alt="${p.name}"
            loading="lazy"
-           onerror="
-             this.style.display='none';
-             this.nextElementSibling.style.display='block';
-           ">
-      <div class="photo-placeholder" style="display:none">
-        Снимката за ${p.name} още не е качена
-      </div>
-      <button type="button"
-              class="favorite-btn ${isFavorite ? 'selected' : ''}"
-              aria-label="Добави в любими">
-        ${isFavorite ? '♥' : '♡'}
-      </button>
+           onerror="this.style.display='none';this.parentElement.textContent='Снимката не е качена'">
     </div>
 
     <div class="info">
       <h3>${p.name}</h3>
-      <div class="price">${money(p.price)}</div>
-      <button type="button" class="add-btn">
+
+      <div class="price">
+        ${p.price.toFixed(2).replace('.',',')} € / брой
+      </div>
+
+      <button type="button" class="add-to-cart">
         Добави в количката
       </button>
     </div>
   `;
 
-  const img = card.querySelector('img');
+  const target = p.category === 'Гривни'
+    ? $('product-list')
+    : $('necklace-list');
 
-  img.addEventListener('click', () => {
-    if (img.naturalWidth > 0) openImage(p.image, p.name);
-  });
+  target.append(e);
 
-  card.querySelector('.favorite-btn')
-    .addEventListener('click', () => toggleFavorite(p.id));
-
-  card.querySelector('.add-btn')
+  e.querySelector('.add-to-cart')
     .addEventListener('click', () => addToCart(p));
 
-  return card;
-}
-
-function toggleFavorite(id) {
-  if (favorites.includes(id)) {
-    favorites = favorites.filter(item => item !== id);
-  } else {
-    favorites.push(id);
-  }
-
-  saveFavorites();
-  renderProducts();
-  renderFavorites();
-}
-
-function renderFavorites() {
-  const container = $('favorites-list');
-  container.innerHTML = '';
-
-  const selected = products.filter(p =>
-    favorites.includes(p.id)
-  );
-
-  if (selected.length === 0) {
-    container.innerHTML =
-      '<div class="empty-message">Все още нямаш любими бижута. Натисни сърцето на модел, който харесваш.</div>';
-    return;
-  }
-
-  selected.forEach(p => {
-    container.append(createProductCard(p));
-  });
-}
-
-$('search-input').addEventListener('input', renderProducts);
-
-$('favorites-filter').addEventListener('click', () => {
-  favoritesOnly = !favoritesOnly;
-  renderProducts();
-});
-
-function openImage(src, name) {
-  $('modal-image').src = src;
-  $('modal-image').alt = name;
-  $('image-modal').classList.add('open');
-}
-
-function closeImage() {
-  $('image-modal').classList.remove('open');
-  $('modal-image').src = '';
-}
-
-$('modal-close').addEventListener('click', closeImage);
-
-$('image-modal').addEventListener('click', event => {
-  if (event.target === $('image-modal')) closeImage();
-});
-
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape') closeImage();
 });
 
 function addToCart(product) {
+
   const found = cart.find(item => item.id === product.id);
 
-  if (found) {
+  if(found) {
     found.quantity++;
   } else {
     cart.push({...product, quantity:1});
@@ -944,57 +457,79 @@ function addToCart(product) {
   renderCart();
 }
 
-function changeQuantity(id, amount) {
-  const item = cart.find(p => p.id === id);
-  if (!item) return;
-
-  item.quantity += amount;
-
-  if (item.quantity <= 0) {
-    removeFromCart(id);
-  } else {
-    renderCart();
-  }
-}
-
 function removeFromCart(id) {
+
   const index = cart.findIndex(item => item.id === id);
 
-  if (index !== -1) cart.splice(index,1);
+  if(index !== -1) {
+    cart.splice(index,1);
+  }
 
   renderCart();
 }
 
 function renderCart() {
+
   const container = $('cart-items');
   container.innerHTML = '';
 
-  if (cart.length === 0) {
+  if(cart.length === 0) {
+
     container.textContent = 'Количката е празна.';
+
   } else {
+
     cart.forEach(item => {
+
       const line = document.createElement('div');
       line.className = 'cart-line';
 
-      const product = document.createElement('div');
-      product.className = 'cart-product';
+      const name = document.createElement('span');
 
-      product.innerHTML =
-        `<strong>${item.name}</strong>
-         <small>${item.category} · ${money(item.price)} за брой</small>`;
+      name.textContent =
+        `${item.name} × ${item.quantity} – ${
+          (item.price * item.quantity)
+          .toFixed(2).replace('.',',')
+        } €`;
 
-      const controls = document.createElement('div');
-      controls.className = 'quantity-controls';
+      const remove = document.createElement('button');
 
-      const minus = document.createElement('button');
-      minus.type = 'button';
-      minus.textContent = '−';
-      minus.setAttribute('aria-label', 'Намали количеството');
-      minus.addEventListener('click', () =>
-        changeQuantity(item.id, -1)
+      remove.type = 'button';
+      remove.className = 'remove';
+      remove.textContent = 'Премахни';
+
+      remove.addEventListener('click', () =>
+        removeFromCart(item.id)
       );
 
-      const quantity = dotem.name} (${item.category}) – ${item.quantity} бр. × ${
+      line.append(name,remove);
+      container.append(line);
+
+    });
+
+  }
+
+  const total = cart.reduce(
+    (sum,item) => sum + item.price * item.quantity,0
+  );
+
+  $('cart-total').textContent =
+    `Общо: ${total.toFixed(2).replace('.',',')} €`;
+}
+
+$('order-form').addEventListener('submit',function(event) {
+
+  if(cart.length === 0) {
+
+    event.preventDefault();
+
+    alert('Моля, добави поне един продукт в количката.');
+
+    return;
+  }
+
+  const details = cart.map(item =>
+    `${item.name} (${item.category}) – ${item.quantity} бр. × ${
       item.price.toFixed(2).replace('.',',')
     } €`
   ).join('\n');
