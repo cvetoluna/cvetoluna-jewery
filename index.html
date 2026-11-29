@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>Цветолуна – Ръчно изработени бижута</title>
-<meta name="description" content="Открий красиви ръчно изработени гривни и колиета от Цветолуна.">
+<meta name="description" content="Ръчно изработени гривни и колиета от Цветолуна.">
 
 <style>
 :root {
@@ -42,7 +42,7 @@ a {
   text-decoration: none;
 }
 
-button, input, textarea, select {
+button, input, textarea {
   font: inherit;
 }
 
@@ -50,8 +50,10 @@ button {
   cursor: pointer;
 }
 
+/* ГОРНО МЕНЮ */
+
 header {
-  background: rgba(16,13,24,.96);
+  background: rgba(16,13,24,.97);
   border-bottom: 1px solid var(--border);
   position: sticky;
   top: 0;
@@ -60,36 +62,40 @@ header {
 }
 
 .nav {
-  max-width: 1200px;
+  max-width: 1250px;
   margin: auto;
-  padding: 12px 20px;
+  padding: 12px 25px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 15px;
+  gap: 20px;
 }
+
+/* ГОЛЯМО ЛОГО */
 
 .logo {
   display: flex;
   align-items: center;
-  gap: 12px;
-  font-size: 25px;
+  gap: 15px;
+  font-size: 30px;
   font-weight: bold;
   color: var(--pink);
   letter-spacing: 1px;
+  flex-shrink: 0;
 }
 
 .logo img {
-  width: 52px;
-  height: 52px;
+  width: 90px;
+  height: 90px;
   object-fit: contain;
   border-radius: 50%;
+  display: block;
 }
 
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 22px;
+  gap: 25px;
   color: var(--muted);
 }
 
@@ -97,8 +103,10 @@ header {
   color: var(--pink);
 }
 
+/* НАЧАЛНА ЧАСТ */
+
 .hero {
-  min-height: 390px;
+  min-height: 400px;
   padding: 75px 20px;
   text-align: center;
   display: flex;
@@ -111,7 +119,7 @@ header {
 }
 
 .hero h1 {
-  font-size: clamp(36px, 7vw, 65px);
+  font-size: clamp(40px, 7vw, 68px);
   color: var(--pink);
   margin-bottom: 15px;
   letter-spacing: 2px;
@@ -140,8 +148,10 @@ header {
   box-shadow: 0 6px 22px rgba(232,161,211,.25);
 }
 
+/* ПРОДУКТИ */
+
 .section {
-  max-width: 1200px;
+  max-width: 1250px;
   margin: auto;
   padding: 55px 20px;
 }
@@ -164,7 +174,7 @@ header {
   flex-wrap: wrap;
   gap: 12px;
   justify-content: center;
-  margin-bottom: 25px;
+  margin-bottom: 28px;
 }
 
 .search-box {
@@ -296,6 +306,8 @@ header {
   padding: 35px;
 }
 
+/* КОЛИЧКА */
+
 .cart-section {
   background: linear-gradient(180deg, #171020, #100d18);
   border-top: 1px solid var(--border);
@@ -366,6 +378,8 @@ header {
   padding: 20px 0;
 }
 
+/* ФОРМА ЗА ПОРЪЧКА */
+
 .order-form {
   margin-top: 30px;
   display: grid;
@@ -410,6 +424,8 @@ header {
   text-align: center;
 }
 
+/* ЗА НАС */
+
 .about {
   text-align: center;
   max-width: 750px;
@@ -420,6 +436,8 @@ header {
 .about p {
   margin-top: 15px;
 }
+
+/* ДОЛНА ЧАСТ */
 
 footer {
   padding: 30px 20px;
@@ -433,7 +451,8 @@ footer strong {
   color: var(--pink);
 }
 
-/* Плаваща количка */
+/* ПЛАВАЩА КОЛИЧКА */
+
 .floating-cart {
   position: fixed;
   right: 20px;
@@ -476,7 +495,8 @@ footer strong {
   border: 2px solid white;
 }
 
-/* Увеличена снимка */
+/* УВЕЛИЧАВАНЕ НА СНИМКИТЕ */
+
 .image-modal {
   display: none;
   position: fixed;
@@ -509,14 +529,27 @@ footer strong {
   border: none;
 }
 
+/* ТЕЛЕФОНИ */
+
 @media(max-width:650px) {
   .nav {
     flex-direction: column;
+    padding: 10px 15px;
+  }
+
+  .logo {
+    font-size: 28px;
+  }
+
+  .logo img {
+    width: 90px;
+    height: 90px;
   }
 
   .nav-links {
-    gap: 15px;
+    gap: 18px;
     font-size: 14px;
+    padding-bottom: 8px;
   }
 
   .hero {
@@ -576,16 +609,17 @@ footer strong {
 
 <body>
 
+<!-- ПЛАВАЩА КОЛИЧКА -->
 <a href="#cart" class="floating-cart" aria-label="Отвори количката">
   🛒
   <span class="cart-count" id="cart-count">0</span>
 </a>
 
+<!-- МЕНЮ -->
 <header>
   <nav class="nav">
     <a href="#" class="logo">
-      <img src="./images/logo.png" alt="Цветолуна"
-           onerror="this.style.display='none'">
+      <img id="site-logo" alt="Лого Цветолуна">
       <span>Цветолуна</span>
     </a>
 
@@ -597,12 +631,17 @@ footer strong {
   </nav>
 </header>
 
+<!-- НАЧАЛНА ЧАСТ -->
 <section class="hero">
   <h1>Цветолуна</h1>
-  <p>Красота във всеки детайл. Открий своето специално бижу – създадено с внимание и любов.</p>
+  <p>
+    Красота във всеки детайл. Открий своето специално бижу –
+    създадено с внимание и любов.
+  </p>
   <a href="#products" class="main-button">Разгледай бижутата</a>
 </section>
 
+<!-- ПРОДУКТИ -->
 <section class="section" id="products">
   <h2 class="section-title">Нашите бижута</h2>
   <p class="section-subtitle">Избери своето любимо бижу</p>
@@ -614,6 +653,448 @@ footer strong {
       id="search-input"
       placeholder="🔍 Търси бижу..."
       aria-label="Търсене на бижута"
+    >
+
+    <button class="filter-button active" data-filter="all">
+      Всички
+    </button>
+
+    <button class="filter-button" data-filter="bracelet">
+      Гривни
+    </button>
+
+    <button class="filter-button" data-filter="necklace">
+      Колиета
+    </button>
+
+    <button class="filter-button" data-filter="favorites">
+      ♥ Любими
+    </button>
+  </div>
+
+  <div class="products-grid" id="products-grid"></div>
+</section>
+
+<!-- КОЛИЧКА И ПОРЪЧКА -->
+<section class="cart-section section" id="cart">
+  <h2 class="section-title">Твоята количка</h2>
+  <p class="section-subtitle">Прегледай избраните бижута</p>
+
+  <div class="cart-box">
+    <div id="cart-items">
+      <p class="empty-cart">Количката е празна.</p>
+    </div>
+
+    <div class="cart-total">
+      Общо: <span id="cart-total">0.00 €</span>
+    </div>
+
+    <form
+      class="order-form"
+      id="order-form"
+      action="https://formsubmit.co/cvetoluna@gmail.com"
+      method="POST"
+    >
+      <h3>Завърши поръчката</h3>
+
+      <input type="hidden" name="_subject" value="Нова поръчка от Цветолуна">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="false">
+      <input
+        type="hidden"
+        name="_next"
+        value="https://cvetoluna.github.io/cvetoluna-jewery/"
+      >
+
+      <input
+        type="text"
+        name="Име"
+        placeholder="Твоето име"
+        autocomplete="name"
+        required
+      >
+
+      <input
+        type="tel"
+        name="Телефон"
+        placeholder="Телефон за връзка"
+        autocomplete="tel"
+        required
+      >
+
+      <input
+        type="text"
+        name="Адрес за доставка"
+        placeholder="Адрес за доставка"
+        autocomplete="street-address"
+        required
+      >
+
+      <textarea
+        name="Допълнителна информация"
+        placeholder="Допълнителни указания (по желание)"
+      ></textarea>
+
+      <input type="hidden" name="Детайли на поръчката" id="order-details">
+      <input type="hidden" name="Обща сума" id="order-total">
+
+      <button type="submit" class="main-button" id="submit-order">
+        Изпрати поръчката
+      </button>
+
+      <p class="form-note">
+        След изпращане ще получим информацията за твоята поръчка.
+      </p>
+    </form>
+  </div>
+</section>
+
+<!-- ЗА НАС -->
+<section class="section" id="about">
+  <div class="about">
+    <h2 class="section-title">За Цветолуна</h2>
+
+    <p>
+      Цветолуна е място за красиви и нежни бижута.
+      Вярваме, че малките детайли носят голяма красота
+      и че всяко бижу може да бъде специален подарък.
+    </p>
+
+    <p>
+      Благодарим ти, че избираш Цветолуна!
+    </p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p><strong>Цветолуна</strong> – красота във всеки детайл ✨</p>
+  <p>© 2026 Цветолуна. Всички права запазени.</p>
+</footer>
+
+<!-- ПРОЗОРЕЦ ЗА УВЕЛИЧЕНА СНИМКА -->
+<div class="image-modal" id="image-modal" aria-label="Увеличена снимка">
+  <button class="modal-close" id="modal-close" aria-label="Затвори">×</button>
+  <img src="" alt="Увеличено изображение" id="modal-image">
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+
+/*
+  ПОМОЩНА ФУНКЦИЯ ЗА СНИМКИТЕ
+
+  Проверява различни варианти на имената:
+  grivna01.jpg
+  grivna1.jpg
+  grivna01.png
+  grivna1.png
+  и други.
+
+  Проверява както папка images, така и основната папка.
+*/
+
+function imageCandidates(type, number) {
+  const padded = String(number).padStart(2, "0");
+
+  const stems = [
+    type + padded,
+    type + number,
+    type + "-" + padded,
+    type + "_" + padded,
+    type.toUpperCase() + padded,
+    type.charAt(0).toUpperCase() + type.slice(1) + padded
+  ];
+
+  const extensions = [
+    "jpg", "jpeg", "png", "webp"
+  ];
+
+  const folders = [
+    "./images/",
+    "./Images/",
+    "./"
+  ];
+
+  const candidates = [];
+
+  folders.forEach(folder => {
+    stems.forEach(stem => {
+      extensions.forEach(extension => {
+        candidates.push(folder + stem + "." + extension);
+      });
+    });
+  });
+
+  return candidates;
+}
+
+/* Зареждане на снимка с резервни варианти */
+function setImageWithFallback(img, candidates) {
+  img.dataset.candidates = JSON.stringify(candidates);
+  img.dataset.imageIndex = "0";
+  img.onerror = tryNextImage;
+  img.src = candidates[0];
+}
+
+/* Ако снимката не се намери, пробва следващото име */
+function tryNextImage() {
+  const img = this;
+
+  let candidates = [];
+
+  try {
+    candidates = JSON.parse(img.dataset.candidates || "[]");
+  } catch (error) {
+    return;
+  }
+
+  let index = Number(img.dataset.imageIndex || 0) + 1;
+
+  if (index >= candidates.length) {
+    img.onerror = null;
+    return;
+  }
+
+  img.dataset.imageIndex = String(index);
+  img.src = candidates[index];
+}
+
+/* ЛОГО – голям размер и резервни имена */
+const logoCandidates = [
+  "./images/logo.png",
+  "./images/logo.jpg",
+  "./images/logo.jpeg",
+  "./images/logo.webp",
+  "./Images/logo.png",
+  "./Images/logo.jpg",
+  "./logo.png",
+  "./logo.jpg",
+  "./logo.jpeg",
+  "./logo.webp"
+];
+
+setImageWithFallback($("site-logo"), logoCandidates);
+
+/* СЪЗДАВАНЕ НА КАТАЛОГА */
+
+const products = [
+  ...Array.from({ length: 73 }, (_, index) => {
+    const number = index + 1;
+
+    return {
+      id: "bracelet-" + number,
+      name: "Гривна №" + number,
+      category: "bracelet",
+      categoryName: "Гривна",
+      price: 3,
+      imageType: "grivna",
+      imageNumber: number
+    };
+  }),
+
+  ...Array.from({ length: 11 }, (_, index) => {
+    const number = index + 1;
+
+    return {
+      id: "necklace-" + number,
+      name: "Колие №" + number,
+      category: "necklace",
+      categoryName: "Колие",
+      price: 5,
+      imageType: "kolie",
+      imageNumber: number
+    };
+  })
+];
+
+/* КОЛИЧКА И ЛЮБИМИ */
+
+let cart = [];
+let favorites = [];
+
+try {
+  cart = JSON.parse(localStorage.getItem("cvetoluna-cart")) || [];
+  favorites = JSON.parse(localStorage.getItem("cvetoluna-favorites")) || [];
+
+  if (!Array.isArray(cart)) cart = [];
+  if (!Array.isArray(favorites)) favorites = [];
+
+} catch (error) {
+  cart = [];
+  favorites = [];
+}
+
+let currentFilter = "all";
+let searchTerm = "";
+
+/* ЗАПАЗВАНЕ НА ДАННИТЕ */
+
+function saveCart() {
+  localStorage.setItem("cvetoluna-cart", JSON.stringify(cart));
+}
+
+function saveFavorites() {
+  localStorage.setItem("cvetoluna-favorites", JSON.stringify(favorites));
+}
+
+/* ПОКАЗВАНЕ НА ПРОДУКТИТЕ */
+
+function renderProducts() {
+  const grid = $("products-grid");
+
+  const filtered = products.filter(product => {
+    const matchesSearch =
+      product.name.toLowerCase().includes(searchTerm);
+
+    const matchesCategory =
+      currentFilter === "all" ||
+      product.category === currentFilter ||
+      (currentFilter === "favorites" &&
+       favorites.includes(product.id));
+
+    return matchesSearch && matchesCategory;
+  });
+
+  if (filtered.length === 0) {
+    grid.innerHTML =
+      '<p class="empty-message">Няма намерени бижута.</p>';
+    return;
+  }
+
+  grid.innerHTML = filtered.map(product => {
+    const isFavorite = favorites.includes(product.id);
+
+    return `
+      <article class="product-card">
+
+        <div class="product-image-wrap">
+          <button
+            class="favorite-button ${isFavorite ? "active" : ""}"
+            data-favorite="${product.id}"
+            aria-label="Добави в любими"
+          >${isFavorite ? "♥" : "♡"}</button>
+
+          <img
+            class="product-image"
+            data-product-image="${product.id}"
+            alt="${product.name}"
+            loading="lazy"
+          >
+        </div>
+
+        <div class="product-info">
+          <h3>${product.name}</h3>
+
+          <div class="product-category">
+            ${product.categoryName}
+          </div>
+
+          <div class="price">
+            ${product.price.toFixed(2)} €
+          </div>
+
+          <button
+            class="add-button"
+            data-add="${product.id}"
+          >
+            + Добави в количката
+          </button>
+        </div>
+
+      </article>
+    `;
+  }).join("");
+
+  /* Зареждане на правилните снимки */
+  filtered.forEach(product => {
+    const img = grid.querySelector(
+      `[data-product-image="${product.id}"]`
+    );
+
+    if (img) {
+      const candidates = imageCandidates(
+        product.imageType,
+        product.imageNumber
+      );
+
+      setImageWithFallback(img, candidates);
+
+      img.addEventListener("click", function() {
+        openImage(this);
+      });
+    }
+  });
+
+  /* Събития за бутоните */
+  grid.querySelectorAll("[data-favorite]").forEach(button => {
+    button.addEventListener("click", function() {
+      toggleFavorite(this.dataset.favorite);
+    });
+  });
+
+  grid.querySelectorAll("[data-add]").forEach(button => {
+    button.addEventListener("click", function() {
+      addToCart(this.dataset.add);
+    });
+  });
+}
+
+/* ЛЮБИМИ ПРОДУКТИ */
+
+function toggleFavorite(id) {
+  if (favorites.includes(id)) {
+    favorites = favorites.filter(item => item !== id);
+  } else {
+    favorites.push(id);
+  }
+
+  saveFavorites();
+  renderProducts();
+}
+
+/* ДОБАВЯНЕ В КОЛИЧКАТА */
+
+function addToCart(id) {
+  const product = products.find(item => item.id === id);
+
+  if (!product) return;
+
+  const existing = cart.find(item => item.id === id);
+
+  if (existing) {
+    existing.quantity++;
+  } else {
+    cart.push({
+      id: product.id,
+      quantity: 1
+    });
+  }
+
+  saveCart();
+  renderCart();
+}
+
+/* ПРОМЯНА НА КОЛИЧЕСТВОТО */
+
+function changeQuantity(id, amount) {
+  const item = cart.find(item => item.id === id);
+
+  if (!item) return;
+
+  item.quantity += amount;
+
+  if (item.quantity <= 0) {
+    cart = cart.filter(item => item.id !== id);
+  }
+
+  saveCart();
+  renderCart();
+}
+
+/* ПРЕМАХВАНЕ ОТ КОЛИЧКАТА */
+
+func   aria-label="Търсене на бижута"
     >
 
     <button class="filter-button active" data-filter="all">
