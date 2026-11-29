@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="bg">
 <head>
@@ -601,6 +600,484 @@ footer {
 <header>
   <div class="logo">
     <img src="./images/logo.png" alt="Цветолуна">
+  </div>
+  <p>Красота, създадена с любов</p>
+  <p>Ръчно изработени гривни и колиета</p>
+</header>
+
+<nav>
+  <a href="#products">Гривни (73)</a>
+  <a href="#necklaces">Колиета (11)</a>
+  <a href="#cart">Количка</a>
+  <a href="#about">За нас</a>
+</nav>
+
+<div class="hero">
+  <h1>Открий своето бижу!</h1>
+  <p>Всяко бижу е направено с внимание и любов.</p>
+  <a href="#products">
+    <button>Разгледай моделите</button>
+  </a>
+</div>
+
+<section id="products">
+  <h2>🌷 Нашите гривни 🌷</h2>
+  <p class="sub">73 ръчно изработени гривни – 3,00 € за брой.</p>
+  <div class="products" id="product-list"></div>
+</section>
+
+<section id="necklaces">
+  <h2>🌙 Нашите колиета 🌙</h2>
+  <p class="sub">11 красиви колиета – 5,00 € за брой.</p>
+  <div class="products" id="necklace-list"></div>
+</section>
+
+<section id="cart">
+  <h2>🛒 Твоята количка</h2>
+  <div class="cartbox">
+    <div id="cart-items">Количката е празна.</div>
+    <div class="total" id="cart-total">Общо: 0,00 €</div>
+    <a href="#order">
+      <button type="button">Продължи към поръчка</button>
+    </a>
+  </div>
+</section>
+
+<section id="order">
+  <h2>💌 Направи поръчка</h2>
+
+  <div class="orderbox">
+    <form action="https://formsubmit.co/cvetoluna@gmail.com"
+          method="POST" id="order-form">
+
+      <input type="hidden" name="_subject"
+             value="Нова поръчка от Цветолуна">
+
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_template" value="table">
+
+      <input type="hidden" name="Поръчани продукти"
+             id="order-details">
+
+      <input type="hidden" name="Обща сума"
+             id="order-total">
+
+      <label for="customer-name">Име и фамилия *</label>
+      <input id="customer-name" name="Име"
+             required placeholder="Твоето име">
+
+      <label for="customer-email">Имейл *</label>
+      <input id="customer-email" type="email"
+             name="Имейл" required placeholder="Твоят имейл">
+
+      <label for="customer-phone">Телефон *</label>
+      <input id="customer-phone" name="Телефон"
+             required placeholder="Телефон за връзка">
+
+      <label for="courier">Куриер *</label>
+      <select id="courier" name="Куриер" required>
+        <option value="">Избери куриер</option>
+        <option>Еконт</option>
+        <option>Спиди</option>
+        <option>Доставка до адрес по уговорка</option>
+      </select>
+
+      <label for="delivery-address">
+        Адрес или офис на куриера *
+      </label>
+
+      <textarea id="delivery-address"
+                name="Адрес за доставка"
+                required rows="3"
+                placeholder="Град, адрес или офис"></textarea>
+
+      <label for="notes">Допълнителни бележки</label>
+      <textarea id="notes" name="Бележки"
+                rows="3" placeholder="По желание"></textarea>
+
+      <button type="submit">Изпрати поръчката</button>
+
+      <p class="small">
+        Ще се свържем с теб за потвърждение на поръчката.
+      </p>
+    </form>
+  </div>
+</section>
+
+<section id="about">
+  <h2>🌙 За Цветолуна</h2>
+
+  <div class="about">
+    <p>Добре дошли в Цветолуна!</p>
+
+ в Цветолуна!</p>
+
+ html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Цветолуна – Ръчно изработени бижута</title>
+<meta name="description" content="Ръчно изработени гривни и колиета от Цветолуна.">
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #21152b;
+  color: #f8eafa;
+}
+
+header {
+  background: linear-gradient(120deg, #321b43, #51275e, #25203e);
+  padding: 25px 15px;
+  text-align: center;
+}
+
+.logo img {
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  display: block;
+  margin: auto;
+}
+
+header p {
+  margin: 8px 0;
+}
+
+nav {
+  padding: 15px;
+  text-align: center;
+  background: #30203b;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+nav a {
+  color: #f3b6e3;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.hero {
+  text-align: center;
+  padding: 45px 15px;
+  background: linear-gradient(135deg, #382044, #57315e);
+}
+
+.hero h1 {
+  font-size: 30px;
+  color: #f4b4df;
+}
+
+.hero p {
+  font-size: 17px;
+}
+
+button {
+  border: 0;
+  border-radius: 22px;
+  padding: 11px 18px;
+  background: linear-gradient(120deg, #b45baf, #8051a5);
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  opacity: .85;
+}
+
+section {
+  padding: 30px 15px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+h2 {
+  text-align: center;
+  color: #f4b4df;
+}
+
+.sub {
+  text-align: center;
+  color: #d7bddb;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+}
+
+.card {
+  background: #382943;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 3px 12px #00000030;
+  text-align: center;
+  padding-bottom: 17px;
+  border: 1px solid #76517e;
+}
+
+.photo {
+  height: 220px;
+  background: #251b30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.info {
+  padding: 12px;
+}
+
+.info h3 {
+  margin: 8px 0;
+  color: #f3b6e3;
+}
+
+.price {
+  font-size: 19px;
+  font-weight: bold;
+  color: #ffd18b;
+  margin: 12px;
+}
+
+.cartbox,
+.orderbox,
+.about {
+  background: #382943;
+  color: #fff0fb;
+  border: 1px solid #76517e;
+  padding: 20px;
+  border-radius: 16px;
+  margin: 15px auto;
+  max-width: 700px;
+  box-shadow: 0 3px 12px #00000020;
+}
+
+.cart-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 0;
+  border-bottom: 1px solid #76517e;
+}
+
+.remove {
+  background: #d77b91;
+  padding: 6px 11px;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 12px;
+  margin: 7px 0 14px;
+  border: 1px solid #90699a;
+  border-radius: 9px;
+  font-size: 16px;
+  background: #291d34;
+  color: white;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #c9afce;
+}
+
+label {
+  font-weight: bold;
+}
+
+.total {
+  font-size: 22px;
+  font-weight: bold;
+  text-align: right;
+  margin: 18px 0;
+  color: #ffd18b;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  background: #30203b;
+  margin-top: 30px;
+}
+
+.small {
+  font-size: 13px;
+  color: #d7bddb;
+}
+
+@media(max-width:500px) {
+  .hero h1 {
+    font-size: 25px;
+  }
+
+  .products {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .photo {
+    height: 160px;
+  }
+
+  .card button {
+    font-size: 12px;
+    padding: 9px;
+  }
+
+  .cart-line {
+    flex-wrap: wrap;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">
+    <img src="./images/logo.png" alt="Цветолуна">
+  </div>
+  <p>Красота, създадена с любов</p>
+  <p>Ръчно изработени гривни и колиета</p>
+</header>
+
+<nav>
+  <a href="#products">Гривни (73)</a>
+  <a href="#necklaces">Колиета (11)</a>
+  <a href="#cart">Количка</a>
+  <a href="#about">За нас</a>
+</nav>
+
+<div class="hero">
+  <h1>Открий своето бижу!</h1>
+  <p>Всяко бижу е направено с внимание и любов.</p>
+  <a href="#products">
+    <button>Разгледай моделите</button>
+  </a>
+</div>
+
+<section id="products">
+  <h2>🌷 Нашите гривни 🌷</h2>
+  <p class="sub">73 ръчно изработени гривни – 3,00 € за брой.</p>
+  <div class="products" id="product-list"></div>
+</section>
+
+<section id="necklaces">
+  <h2>🌙 Нашите колиета 🌙</h2>
+  <p class="sub">11 красиви колиета – 5,00 € за брой.</p>
+  <div class="products" id="necklace-list"></div>
+</section>
+
+<section id="cart">
+  <h2>🛒 Твоята количка</h2>
+  <div class="cartbox">
+    <div id="cart-items">Количката е празна.</div>
+    <div class="total" id="cart-total">Общо: 0,00 €</div>
+    <a href="#order">
+      <button type="button">Продължи към поръчка</button>
+    </a>
+  </div>
+</section>
+
+<section id="order">
+  <h2>💌 Направи поръчка</h2>
+
+  <div class="orderbox">
+    <form action="https://formsubmit.co/cvetoluna@gmail.com"
+          method="POST" id="order-form">
+
+      <input type="hidden" name="_subject"
+             value="Нова поръчка от Цветолуна">
+
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_template" value="table">
+
+      <input type="hidden" name="Поръчани продукти"
+             id="order-details">
+
+      <input type="hidden" name="Обща сума"
+             id="order-total">
+
+      <label for="customer-name">Име и фамилия *</label>
+      <input id="customer-name" name="Име"
+             required placeholder="Твоето име">
+
+      <label for="customer-email">Имейл *</label>
+      <input id="customer-email" type="email"
+             name="Имейл" required placeholder="Твоят имейл">
+
+      <label for="customer-phone">Телефон *</label>
+      <input id="customer-phone" name="Телефон"
+             required placeholder="Телефон за връзка">
+
+      <label for="courier">Куриер *</label>
+      <select id="courier" name="Куриер" required>
+        <option value="">Избери куриер</option>
+        <option>Еконт</option>
+        <option>Спиди</option>
+        <option>Доставка до адрес по уговорка</option>
+      </select>
+
+      <label for="delivery-address">
+        Адрес или офис на куриера *
+      </label>
+
+      <textarea id="delivery-address"
+                name="Адрес за доставка"
+                required rows="3"
+                placeholder="Град, адрес или офис"></textarea>
+
+      <label for="notes">Допълнителни бележки</label>
+      <textarea id="notes" name="Бележки"
+                rows="3" placeholder="По желание"></textarea>
+
+      <button type="submit">Изпрати поръчката</button>
+
+      <p class="small">
+        Ще се свържем с теб за потвърждение на поръчката.
+      </p>
+    </form>
+  </div>
+</section>
+
+<section id="about">
+  <h2>🌙 За Цветолуна</h2>
+
+  <div class="about">
+    <p>Добре дошли в Цветолуна!</p>
+
+    <p>
+      Тук ще откриете ръчно изработени гривни и колиета,
+      създадени с много старание, настроение и любов.
+      Всяко бижу е малка красота, която може да направи
+      деня ви по-цветен.
+    </p>
+
+    <p>
+      За въпроси и поръчки:
+      <strong>cvetoluna@gmail.com</g src="./images/logo.png" alt="Цветолуна">
   </div>
   <p>Красота, създадена с любов</p>
   <p>Ръчно изработени гривни и колиета</p>
