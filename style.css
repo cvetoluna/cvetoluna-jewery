@@ -367,19 +367,25 @@ footer {
 
 /* МОБИЛНА ВЕРСИЯ */
 
-@media(max-width: 600px) {
+
+@media (max-width: 600px) {
 
   header {
-    padding: 18px 10px;
+    padding: 12px 10px;
   }
 
   header a.logo {
-    width: 280px;
-    max-width: 85vw;
+    width: 180px !important;
+    max-width: 65vw !important;
+    margin: 0 auto;
   }
 
   header a.logo img {
-    max-height: 140px;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    max-height: 85px !important;
+    object-fit: contain;
   }
 
   .hero h1 {
