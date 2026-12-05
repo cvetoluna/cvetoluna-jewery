@@ -372,26 +372,29 @@ footer {
   box-shadow: 0 4px 15px rgba(0,0,0,0.25);
 }
 
+
 /* МОБИЛНА ВЕРСИЯ */
 
 @media (max-width: 600px) {
-
   header {
     padding: 12px 10px;
   }
 
-  /* ЛОГО НА ТЕЛЕФОН */
-
-  header a.logo {
-    width: 200px !important;
-    max-width: 200px !important;
+  .site-header > a {
+    display: block !important;
+    width: 240px !important;
+    max-width: 90vw !important;
+    margin: 0 auto !important;
   }
 
-  header a.logo img {
-    width: 200px !important;
+  .site-header img.logo {
+    display: block !important;
+    width: 100% !important;
     max-width: 100% !important;
     height: auto !important;
-    max-height: 100px !important;
+    max-height: 130px !important;
+    object-fit: contain !important;
+    margin: 0 auto !important;
   }
 
   .hero h1 {
@@ -431,45 +434,21 @@ footer {
     font-size: 15px;
     margin: 15px 10px;
   }
-.site-header > a {
-  display: block;
-  width: 200px;
-  max-width: 65vw;
-  margin: 0 auto;
 }
 
-.site-header > a img.logo {
-  display: block;
-  width: 100% !important;
-  max-width: 100% !important;
-  height: auto !important;
-  max-height: 100px !important;
-  object-fit: contain;
-  margin: 0 auto;
-}
+/* ЛОГО НА КОМПЮТЪР */
 
 @media (min-width: 601px) {
   .site-header > a {
     width: 320px;
     max-width: 90vw;
+    margin: 0 auto;
   }
 
-  .site-header > a img.logo {
-    max-height: 160px !important;
+  .site-header img.logo {
+    width: 100%;
+    max-height: 160px;
+    height: auto;
+    object-fit: contain;
   }
-.site-header img.logo {
-  display: block !important;
-  width: 240px !important;
-  max-width: 85vw !important;
-  height: auto !important;
-  max-height: 130px !important;
-  object-fit: contain !important;
-}
-
-.site-header > a {
-  display: block !important;
-  width: 85vw !important;
-  max-width: 240px !important;
-  margin: 0 auto !important;
-  overflow: hidden;
 }
