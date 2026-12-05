@@ -360,7 +360,7 @@ footer {
 /* Размер на логото за телефон */
 @media (max-width: 600px) {
   .logo {
-    width: 150px;
+    width: 240px;
     max-width: 70%;
     height: auto;
     display: block;
@@ -377,8 +377,8 @@ footer {
   header img.logo,
   .site-header img.logo,
   .site-header a img {
-    width: 190px !important;
-    max-width: 190px !important;
+    width: 240px !important;
+    max-width: 240px !important;
     height: auto !important;
     display: block;
     margin: 0 auto;
