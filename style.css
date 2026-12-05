@@ -377,8 +377,8 @@ footer {
   header img.logo,
   .site-header img.logo,
   .site-header a img {
-    width: 145px !important;
-    max-width: 145px !important;
+    width: 190px !important;
+    max-width: 190px !important;
     height: auto !important;
     display: block;
     margin: 0 auto;
