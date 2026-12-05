@@ -357,30 +357,25 @@ footer {
     max-height: 80vh;
   }
 }
-/* Размер на логото за телефон */
-@media (max-width: 600px) {
+/* ЛОГО – всички страници */
+.logo {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  margin: 0 auto;
+}
+
+/* ЛОГО – мобилни телефони */
+@media screen and (max-width: 600px) {
   .logo {
-    width: 240px;
-    max-width: 70%;
-    height: auto;
-    display: block;
+    width: 90% !important;
+    max-width: 320px !important;
+    height: auto !important;
     margin: 0 auto;
   }
 
-  .site-header {
-    padding: 12px 10px;
-  }
-}
-/* Еднакъв размер на логото на всички страници */
-@media screen and (max-width: 600px) {
-  header .logo img,
-  header img.logo,
-  .site-header img.logo,
-  .site-header a img {
-    width: 240px !important;
-    max-width: 240px !important;
-    height: auto !important;
-    display: block;
-    margin: 0 auto;
+  header {
+    padding: 18px 10px;
   }
 }
