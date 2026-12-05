@@ -431,4 +431,30 @@ footer {
     font-size: 15px;
     margin: 15px 10px;
   }
+.site-header > a {
+  display: block;
+  width: 200px;
+  max-width: 65vw;
+  margin: 0 auto;
+}
+
+.site-header > a img.logo {
+  display: block;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  max-height: 100px !important;
+  object-fit: contain;
+  margin: 0 auto;
+}
+
+@media (min-width: 601px) {
+  .site-header > a {
+    width: 320px;
+    max-width: 90vw;
+  }
+
+  .site-header > a img.logo {
+    max-height: 160px !important;
+  }
 }
