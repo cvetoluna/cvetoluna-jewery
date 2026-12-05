@@ -371,3 +371,16 @@ footer {
     padding: 12px 10px;
   }
 }
+/* Еднакъв размер на логото на всички страници */
+@media screen and (max-width: 600px) {
+  header .logo img,
+  header img.logo,
+  .site-header img.logo,
+  .site-header a img {
+    width: 145px !important;
+    max-width: 145px !important;
+    height: auto !important;
+    display: block;
+    margin: 0 auto;
+  }
+}
