@@ -556,3 +556,28 @@ footer {
     padding: 8px;
   }
 }
+/* ФИНАЛЕН РАЗМЕР НА ОТВОРЕНИТЕ СНИМКИ */
+
+.image-modal {
+  padding: 10px !important;
+  overflow: hidden !important;
+}
+
+.image-modal img,
+#modal-image {
+  display: block !important;
+  width: auto !important;
+  height: auto !important;
+  max-width: 75vw !important;
+  max-height: 50vh !important;
+  object-fit: contain !important;
+  margin: auto !important;
+}
+
+@media (max-width: 600px) {
+  .image-modal img,
+  #modal-image {
+    max-width: 75vw !important;
+    max-height: 45vh !important;
+  }
+}
