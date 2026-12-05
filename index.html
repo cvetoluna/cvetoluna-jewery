@@ -385,6 +385,7 @@ footer {
 <nav>
   <a href="#products">Гривни </a>
   <a href="#necklaces">Колиета </a>
+  <a href="#keychains">Ключодържатели </a>
   <a href="#cart">Количка</a>
   <a href="#about">За нас</a>
 </nav>
@@ -400,13 +401,13 @@ footer {
 
 <section id="products">
   <h2>🌷 Нашите гривни 🌷</h2>
-  <p class="sub">73 ръчно изработени гривни – 3,00 € за брой.</p>
+  <p class="sub">ръчно изработени гривни – 3,00 € за брой.</p>
   <div class="products" id="product-list"></div>
 </section>
 
 <section id="necklaces">
   <h2>🌙 Нашите колиета 🌙</h2>
-  <p class="sub">11 красиви колиета – 5,00 € за брой.</p>
+  <p class="sub">красиви колиета – 3,00 € за брой.</p>
   <div class="products" id="necklace-list"></div>
 </section>
 
@@ -580,6 +581,20 @@ const products = [
       price:3,
       image:`./images/kolie${n}.jpg`,
       category:'Колиета'
+    };
+
+  }),
+
+  ...Array.from({length:9}, (_,i) => {
+
+    const n = String(i+1).padStart(2,'0');
+
+    return {
+      id:`k${n}`,
+      name:`Ключодържател – модел ${n}`,
+      price:3,
+      image:`./images/kluchodarjatel${n}.jpg`,
+      category:'Ключодържатели'
     };
 
   })
