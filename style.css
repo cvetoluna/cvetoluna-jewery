@@ -457,4 +457,19 @@ footer {
   .site-header > a img.logo {
     max-height: 160px !important;
   }
+.site-header img.logo {
+  display: block !important;
+  width: 180px !important;
+  max-width: 70vw !important;
+  height: auto !important;
+  max-height: 100px !important;
+  object-fit: contain !important;
+}
+
+.site-header > a {
+  display: block !important;
+  width: 70vw !important;
+  max-width: 180px !important;
+  margin: 0 auto !important;
+  overflow: hidden;
 }
