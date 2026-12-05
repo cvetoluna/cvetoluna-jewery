@@ -20,14 +20,22 @@ header {
   text-align: center;
 }
 
-/* Лого Цветолуна */
-header .site-logo,
-header img.logo,
-.site-header img.logo {
+/* ЛОГО – ЕДИНЕН РАЗМЕР */
+
+header a.logo {
   display: block;
-  width: 320px !important;
-  max-width: 90vw !important;
+  width: 320px;
+  max-width: 90vw;
+  margin: 0 auto;
+}
+
+header a.logo img {
+  display: block;
+  width: 100% !important;
+  max-width: 100% !important;
   height: auto !important;
+  max-height: 160px;
+  object-fit: contain;
   margin: 0 auto;
 }
 
@@ -70,6 +78,8 @@ nav a:hover {
   font-size: 17px;
 }
 
+/* БУТОНИ */
+
 button,
 .button-link {
   border: 0;
@@ -88,6 +98,8 @@ button:hover,
   opacity: .85;
 }
 
+/* СЕКЦИИ */
+
 section {
   padding: 30px 15px;
   max-width: 1100px;
@@ -103,6 +115,8 @@ h2 {
   text-align: center;
   color: #d7bddb;
 }
+
+/* ПРОДУКТИ */
 
 .products {
   display: grid;
@@ -165,6 +179,8 @@ h2 {
   margin: 12px;
 }
 
+/* КОЛИЧКА И ПОРЪЧКА */
+
 .cartbox,
 .orderbox,
 .about {
@@ -200,6 +216,8 @@ h2 {
   color: #ffd18b;
 }
 
+/* ФОРМА */
+
 input,
 select,
 textarea {
@@ -227,12 +245,16 @@ label {
   color: #d7bddb;
 }
 
+/* ДОЛНА ЧАСТ */
+
 footer {
   text-align: center;
   padding: 25px;
   background: #30203b;
   margin-top: 30px;
 }
+
+/* ПЛАВАЩА КОЛИЧКА */
 
 .floating-cart {
   position: fixed;
@@ -267,6 +289,8 @@ footer {
 .floating-cart:hover {
   transform: translateY(-3px);
 }
+
+/* УГОЛЕМЯВАНЕ НА СНИМКИТЕ */
 
 .image-modal {
   display: none;
@@ -326,7 +350,38 @@ footer {
   margin: 20px 0;
 }
 
-@media(max-width:500px) {
+/* БАНЕР ЗА БЕЗПЛАТНА ДОСТАВКА */
+
+.shipping-banner {
+  background: linear-gradient(135deg, #6d3b91, #a45bc4);
+  color: white;
+  text-align: center;
+  padding: 16px 12px;
+  margin: 20px auto;
+  max-width: 900px;
+  border-radius: 14px;
+  font-size: 18px;
+  font-weight: bold;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+}
+
+/* МОБИЛНА ВЕРСИЯ */
+
+@media(max-width: 600px) {
+
+  header {
+    padding: 18px 10px;
+  }
+
+  header a.logo {
+    width: 280px;
+    max-width: 85vw;
+  }
+
+  header a.logo img {
+    max-height: 140px;
+  }
+
   .hero h1 {
     font-size: 25px;
   }
@@ -359,42 +414,9 @@ footer {
     max-width: 94vw;
     max-height: 80vh;
   }
-}
-/* ЛОГО – всички страници */
-.logo {
-  display: block;
-  width: 100%;
-  max-width: 420px;
-  height: auto;
-  margin: 0 auto;
-}
 
-/* ЛОГО – мобилни телефони */
-@media screen and (max-width: 600px) {
-  .logo {
-    width: 90% !important;
-    max-width: 320px !important;
-    height: auto !important;
-    margin: 0 auto;
+  .shipping-banner {
+    font-size: 15px;
+    margin: 15px 10px;
   }
-
-  header {
-    padding: 18px 10px;
-  }
-}
-
-/* Банер за безплатна доставка */
-
-.shipping-banner {
-  background: linear-gradient(135deg, #6d3b91, #a45bc4);
-  color: white;
-  text-align: center;
-  padding: 16px 12px;
-  margin: 20px auto;
-  max-width: 900px;
-  border-radius: 14px;
-  font-size: 18px;
-  font-weight: bold;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.25);
-}
 }
