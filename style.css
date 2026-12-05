@@ -47,26 +47,55 @@ header p {
   color: #f3d9ee;
 }
 
-/* НАВИГАЦИЯ */
+
+/* НОВА ЕЛЕГАНТНА НАВИГАЦИЯ */
 
 nav {
-  padding: 15px;
-  background: #30203b;
   display: flex;
   justify-content: center;
+  align-items: center;
   flex-wrap: wrap;
-  gap: 18px;
+  gap: 12px;
+  padding: 18px 12px;
+  margin: 15px 12px 25px;
+  background: #1a1023;
+  border: 1px solid #76517e;
+  border-radius: 16px;
+  box-shadow: 0 4px 15px #00000040;
 }
 
 nav a {
-  color: #f3b6e3;
+  display: inline-block;
+  padding: 11px 17px;
+  background: linear-gradient(135deg, #57315e, #382044);
+  border: 1px solid #a45bc4;
+  border-radius: 25px;
+  color: #f8d5f0;
   text-decoration: none;
+  font-size: 14px;
   font-weight: bold;
+  transition: .25s ease;
 }
 
 nav a:hover {
+  background: linear-gradient(135deg, #b45baf, #8051a5);
   color: white;
+  transform: translateY(-2px);
 }
+
+@media (max-width: 600px) {
+  nav {
+    gap: 9px;
+    padding: 14px 8px;
+    margin: 12px 8px 20px;
+  }
+
+  nav a {
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+}
+
 
 /* НАЧАЛНА СЕКЦИЯ */
 
