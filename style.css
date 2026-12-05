@@ -357,3 +357,17 @@ footer {
     max-height: 80vh;
   }
 }
+/* Размер на логото за телефон */
+@media (max-width: 600px) {
+  .logo {
+    width: 150px;
+    max-width: 70%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+  }
+
+  .site-header {
+    padding: 12px 10px;
+  }
+}
