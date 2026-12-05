@@ -11,24 +11,30 @@
 
   <style>
     /* ЛОГО НА ТЕЛЕФОН */
-@media (max-width: 600px) {
-  .site-header > a {
-    display: block !important;
-    width: calc(100vw - 20px) !important;
-    max-width: calc(100vw - 20px) !important;
-    margin: 0 auto 15px !important;
-  }
-
-  .site-header > a img.logo {
-    display: block !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    height: auto !important;
-    max-height: none !important;
-    object-fit: contain !important;
-  }
+@m<style>
+.site-header > a {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 auto 15px !important;
+  padding: 0 !important;
 }
-  </style>
+
+.site-header img.logo {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  max-height: none !important;
+  object-fit: contain !important;
+  margin: 0 auto !important;
+}
+
+.site-header {
+  padding-left: 5px !important;
+  padding-right: 5px !important;
+}
+</style>
 </head>
 
 <body data-category="bracelets">
