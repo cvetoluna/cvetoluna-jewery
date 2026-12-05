@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Моята количка – Цветолуна</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="site-header">
+  <a href="index.html">
+    <img src="./images/logo.png" alt="Цветолуна" class="logo">
+  </a>
+
+  <nav>
+    <a href="index.html">Начало</a>
+    <a href="grivni.html">Гривни</a>
+    <a href="kolieta.html">Колиета</a>
+    <a href="kluchodarateli.html">Ключодържатели</a>
+  </nav>
+</header>
+
+<main class="container">
+  <h1>Моята количка</h1>
+
+  <div id="cart-items"></div>
+
+  <h2>Обща сума: <span id="cart-total">0.00 €</span></h2>
+
+  <p>
+    Доставката се извършва с Еконт или Спиди.
+    Цената на доставката се заплаща отделно.
+  </p>
+
+  <h2>Данни за поръчката</h2>
+
+  <form id="order-form"
+        action="https://formsubmit.co/cvetoluna@gmail.com"
+        method="POST">
+
+    <input type="hidden" name="_subject"
+           value="Нова поръчка от Цветолуна">
+
+    <input type="hidden" name="_template" value="table">
+
+    <input type="hidden" name="Поръчка"
+           id="order-details">
+
+    <input type="hidden" name="Обща сума"
+           id="order-total">
+
+    <label for="customer-name">Име и фамилия</label>
+    <input id="customer-name" type="text"
+           name="Име" required>
+
+    <label for="customer-email">Имейл</label>
+    <input id="customer-email" type="email"
+           name="Имейл" required>
+
+    <label for="customer-phone">Телефон</label>
+    <input id="customer-phone" type="tel"
+           name="Телефон" required>
+
+    <label for="courier">Куриер</label>
+    <select id="courier" name="Куриер" required>
+      <option value="">Избери куриер</option>
+      <option value="Еконт">Еконт</option>
+      <option value="Спиди">Спиди</option>
+    </select>
+
+    <label for="delivery-address">Адрес или офис за доставка</label>
+    <textarea id="delivery-address"
+              name="Адрес за доставка"
+              required></textarea>
+
+    <label for="order-notes">Допълнителни бележки</label>
+    <textarea id="order-notes"
+              name="Бележки"></textarea>
+
+    <button type="submit">Изпрати поръчката</button>
+  </form>
+
+  <p>
+    <a href="grivni.html">← Продължи с пазаруването</a>
+  </p>
+</main>
+
+<button class="floating-cart" onclick="goToCart()">
+  🛒 Количка (<span id="floating-count">0</span>)
+</button>
+
+<script src="shop.js"></script>
+</body>
+</html>
