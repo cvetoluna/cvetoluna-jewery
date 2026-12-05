@@ -2,6 +2,8 @@
 const $ = id => document.getElementById(id);
 
 const CART_KEY = 'cvetoluna_cart_v1';
+const DELIVERY_PRICE = 4.50;
+const FREE_DELIVERY_LIMIT = 30;
 
 function loadCart() {
   try {
@@ -27,6 +29,16 @@ function getTotal() {
   return cart.reduce(
     (sum, item) => sum + item.price * item.quantity, 0
   );
+}
+
+// ДОСТАВКА
+
+function getDeliveryPrice() {
+  return getTotal() > FREE_DELIVERY_LIMIT ? 0 : DELIVERY_PRICE;
+}
+
+function getFinalTotal() {
+  return getTotal() + getDeliveryPrice();
 }
 
 function updateCartCount() {
@@ -63,6 +75,8 @@ function removeFromCart(id) {
   saveCart();
   renderCart();
 }
+
+// ПОКАЗВАНЕ НА КОЛИЧКАТА
 
 function renderCart() {
   const container = $('cart-items');
@@ -104,7 +118,31 @@ function renderCart() {
     });
   }
 
-  totalEl.textContent = 'Общо: ' + money(getTotal());
+  const subtotal = getTotal();
+  const delivery = getDeliveryPrice();
+  const finalTotal = getFinalTotal();
+
+  // Крайна сума
+  totalEl.textContent = money(finalTotal);
+
+  // Информация за доставката
+  let summary = $('cart-summary');
+
+  if (!summary) {
+    summary = document.createElement('div');
+    summary.id = 'cart-summary';
+    totalEl.parentElement.insertAdjacentElement('afterend', summary);
+  }
+
+  summary.innerHTML = `
+    <p>Стойност на продуктите: <strong>${money(subtotal)}</strong></p>
+    <p>Доставка: <strong>${
+      delivery === 0 ? 'БЕЗПЛАТНА' : money(delivery)
+    }</strong></p>
+    <p style="color:#ffd18b;font-weight:bold;">
+      Безплатна доставка над 30 евро!
+    </p>
+  `;
 
   updateCartCount();
 }
@@ -239,7 +277,7 @@ function openImage(src, alt) {
   image.src = src;
   image.alt = alt;
 
-  caption.textContent = alt;
+  if (caption) caption.textContent = alt;
 
   modal.classList.add('active');
   document.body.style.overflow = 'hidden';
@@ -258,6 +296,24 @@ function closeImage() {
 }
 
 
+// ЗАДЪЛЖИТЕЛНИ ПОЛЕТА
+
+function setRequiredFields() {
+  const requiredIds = [
+    'customer-name',
+    'customer-email',
+    'customer-phone',
+    'courier',
+    'delivery-address'
+  ];
+
+  requiredIds.forEach(id => {
+    const field = $(id);
+    if (field) field.required = true;
+  });
+}
+
+
 // СТАРТИРАНЕ
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -265,6 +321,8 @@ document.addEventListener('DOMContentLoaded', () => {
   makeProducts();
 
   renderCart();
+
+  setRequiredFields();
 
   const close = $('image-modal-close');
   const modal = $('image-modal');
@@ -296,17 +354,43 @@ document.addEventListener('DOMContentLoaded', () => {
 
       if (cart.length === 0) {
         event.preventDefault();
-
         alert('Моля, добави поне един продукт в количката.');
-
         return;
       }
 
-      $('order-details').value = cart.map(item =>
-        `${item.name} (${item.category}) – ${item.quantity} бр. × ${money(item.price)}`
-      ).join('\n');
+      const requiredIds = [
+        'customer-name',
+        'customer-email',
+        'customer-phone',
+        'courier',
+        'delivery-address'
+      ];
 
-      $('order-total').value = money(getTotal());
+      for (const id of requiredIds) {
+        const field = $(id);
+
+        if (!field || !field.value.trim()) {
+          event.preventDefault();
+
+          if (field) {
+            field.focus();
+            field.reportValidity();
+          }
+
+          alert('Моля, попълни всички задължителни данни за доставка.');
+          return;
+        }
+      }
+
+      $('order-details').value =
+        cart.map(item =>
+          `${item.name} (${item.category}) – ${item.quantity} бр. × ${money(item.price)}`
+        ).join('\n') +
+        `\nСтойност на продуктите: ${money(getTotal())}` +
+        `\nДоставка: ${getDeliveryPrice() === 0 ? 'БЕЗПЛАТНА' : money(getDeliveryPrice())}` +
+        `\nКрайна сума: ${money(getFinalTotal())}`;
+
+      $('order-total').value = money(getFinalTotal());
 
     });
   }
