@@ -10,34 +10,24 @@
   <link rel="stylesheet" href="./style.css?v=4">
 
   <style>
-    /* ЛОГО */
-    .site-header > a {
-      display: block !important;
-      width: 320px !important;
-      max-width: 90vw !important;
-      margin: 0 auto 15px !important;
-    }
+    /* ЛОГО НА ТЕЛЕФОН */
+@media (max-width: 600px) {
+  .site-header > a {
+    display: block !important;
+    width: calc(100vw - 20px) !important;
+    max-width: calc(100vw - 20px) !important;
+    margin: 0 auto 15px !important;
+  }
 
-    .site-header > a img.logo {
-      display: block !important;
-      width: 100% !important;
-      max-width: 100% !important;
-      height: auto !important;
-      max-height: 140px !important;
-      object-fit: contain !important;
-      margin: 0 auto !important;
-    }
-
-    @media (max-width: 600px) {
-      .site-header > a {
-        width: 250px !important;
-        max-width: 85vw !important;
-      }
-
-      .site-header > a img.logo {
-        max-height: 125px !important;
-      }
-    }
+  .site-header > a img.logo {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    object-fit: contain !important;
+  }
+}
   </style>
 </head>
 
