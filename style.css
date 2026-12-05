@@ -452,3 +452,29 @@ footer {
     object-fit: contain;
   }
 }
+/* ЕДНАКВО ЛОГО НА ВСИЧКИ СТРАНИЦИ */
+
+.site-header > a {
+  display: block !important;
+  width: 420px !important;
+  max-width: calc(100vw - 20px) !important;
+  margin: 0 auto 15px !important;
+  padding: 0 !important;
+}
+
+.site-header img.logo {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  max-height: none !important;
+  object-fit: contain !important;
+  margin: 0 auto !important;
+}
+
+@media (max-width: 600px) {
+  .site-header {
+    padding-left: 5px !important;
+    padding-right: 5px !important;
+  }
+}
