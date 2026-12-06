@@ -581,23 +581,3 @@ footer {
     max-height: 45vh !important;
   }
 }
-/* ПЛАВНО ОТВАРЯНЕ НА СНИМКИТЕ */
-.image-modal {
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 0.3s ease, visibility 0.3s ease;
-}
-
-.image-modal.show {
-  opacity: 1;
-  visibility: visible;
-}
-
-#modal-image {
-  transform: scale(0.85);
-  transition: transform 0.3s ease;
-}
-
-.image-modal.show #modal-image {
-  transform: scale(1);
-}
