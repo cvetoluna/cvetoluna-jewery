@@ -345,54 +345,50 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // ИЗПРАЩАНЕ НА ПОРЪЧКА
 
-  const form = $('order-form');
 
-  if (form) {
-    form.addEventListener('submit', event => {
+  
+// ИЗПРАЩАНЕ НА ПОРЪЧКА
 
-      if (cart.length === 0) {
-        event.preventDefault();
-        alert('Моля, добави поне един продукт в количката.');
-        return;
-      }
+const form = $('order-form');
 
-      const requiredIds = [
-        'customer-name',
-        'customer-email',
-        'customer-phone',
-        'courier',
-        'delivery-address'
-      ];
+if (form) {
+  // Проверяваме полетата ръчно
+  form.noValidate = true;
 
-      for (const id of requiredIds) {
-        const field = $(id);
+  form.addEventListener('submit', event => {
+    event.preventDefault();
 
-        if (!field || !field.value.trim()) {
-          event.preventDefault();
+    if (cart.length === 0) {
+      alert('Количката е празна. Добави поне един продукт.');
+      return;
+    }
 
-          if (field) {
-            field.focus();
-            field.reportValidity();
-          }
+    if (!form.reportValidity()) {
+      return;
+    }
 
-          alert('Моля, попълни всички задължителни данни за доставка.');
-          return;
-        }
-      }
+    const details = $('order-details');
+    const total = $('order-total');
 
-      $('order-details').value =
-        cart.map(item =>
-          `${item.name} (${item.category}) – ${item.quantity} бр. × ${money(item.price)}`
-        ).join('\n') +
-        `\nСтойност на продуктите: ${money(getTotal())}` +
-        `\nДоставка: ${getDeliveryPrice() === 0 ? 'БЕЗПЛАТНА' : money(getDeliveryPrice())}` +
-        `\nКрайна сума: ${money(getFinalTotal())}`;
+    if (!details || !total) {
+      alert('Възникна грешка във формата. Моля, опитай отново.');
+      return;
+    }
 
-      $('order-total').value = money(getFinalTotal());
+    details.value =
+      cart.map(item =>
+        `${item.name} (${item.category}) – ${item.quantity} бр. × ${money(item.price)}`
+      ).join('\n') +
+      `\nСтойност на продуктите: ${money(getTotal())}` +
+      `\nДоставка: ${getDeliveryPrice() === 0 ? 'БЕЗПЛАТНА' : money(getDeliveryPrice())}` +
+      `\nКрайна сума: ${money(getFinalTotal())}`;
 
-    });
-  }
+    total.value = money(getFinalTotal());
+
+    // Изпращаме формата към FormSubmit
+    HTMLFormElement.prototype.submit.call(form);
+  });
+}
 
 });
