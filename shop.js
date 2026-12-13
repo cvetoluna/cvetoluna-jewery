@@ -34,7 +34,7 @@ function getTotal() {
 // ДОСТАВКА
 
 function getDeliveryPrice() {
-  if (cart.length === 0) return 0
+  if (cart.length === 0) return 0;
   return getTotal() > FREE_DELIVERY_LIMIT ? 0 : DELIVERY_PRICE;
 }
 
@@ -42,19 +42,22 @@ function getFinalTotal() {
   return getTotal() + getDeliveryPrice();
 }
 
+// БРОЙ ПРОДУКТИ
+
 function updateCartCount() {
   const count = cart.reduce(
     (sum, item) => sum + item.quantity, 0
   );
 
   const el = $('floating-count');
-
   if (el) el.textContent = count;
 }
 
 function goToCart() {
   window.location.href = 'cart.html';
 }
+
+// ДОБАВЯНЕ В КОЛИЧКАТА
 
 function addToCart(product) {
   const found = cart.find(item => item.id === product.id);
@@ -66,13 +69,11 @@ function addToCart(product) {
   }
 
   saveCart();
-
   alert('Добавено в количката: ' + product.name);
 }
 
 function removeFromCart(id) {
   cart = cart.filter(item => item.id !== id);
-
   saveCart();
   renderCart();
 }
@@ -98,14 +99,12 @@ function renderCart() {
       line.className = 'cart-line';
 
       const name = document.createElement('span');
-
       name.textContent =
         `${item.name} × ${item.quantity} – ${
           money(item.price * item.quantity)
         }`;
 
       const remove = document.createElement('button');
-
       remove.type = 'button';
       remove.className = 'remove';
       remove.textContent = 'Премахни';
@@ -121,12 +120,9 @@ function renderCart() {
 
   const subtotal = getTotal();
   const delivery = getDeliveryPrice();
-  const finalTotal = getFinalTotal();
 
-  // Крайна сума
-  totalEl.textContent = money(finalTotal);
+  totalEl.textContent = money(getFinalTotal());
 
-  // Информация за доставката
   let summary = $('cart-summary');
 
   if (!summary) {
@@ -148,12 +144,10 @@ function renderCart() {
   updateCartCount();
 }
 
-
 // ЗАРЕЖДАНЕ НА ПРОДУКТИТЕ
 
 function makeProducts() {
   const category = document.body.dataset.category;
-
   let products = [];
 
   // ГРИВНИ
@@ -204,24 +198,27 @@ function makeProducts() {
       };
     });
   }
-// ОБЕЦИ
 
-else if (category === 'earrings') {
-  products = Array.from({ length: 16 }, (_, i) => {
-    const n = String(i + 1).padStart(2, '0');
+  // ОБЕЦИ
 
-    return {
-      id: `o${n}`,
-      name: `Обеци – модел ${n}`,
-      price: 3,
-      image: `./images/obeci${n}.jpg`,
-      category: 'Обеци'
-    };
-  });
-}
+  else if (category === 'earrings') {
+    products = Array.from({ length: 16 }, (_, i) => {
+      const n = String(i + 1).padStart(2, '0');
+
+      return {
+        id: `o${n}`,
+        name: `Обеци – модел ${n}`,
+        price: 3,
+        image: `./images/obeci${n}.jpg`,
+        category: 'Обеци'
+      };
+    });
+  }
+
   const target = $('product-list');
-
   if (!target) return;
+
+  target.innerHTML = '';
 
   products.forEach(p => {
     const card = document.createElement('article');
@@ -231,7 +228,6 @@ else if (category === 'earrings') {
     photo.className = 'photo';
 
     const img = document.createElement('img');
-
     img.src = p.image;
     img.alt = p.name;
     img.loading = 'lazy';
@@ -247,8 +243,7 @@ else if (category === 'earrings') {
 
       const error = document.createElement('div');
       error.className = 'image-error';
-      error.textContent =
-        'Снимката не е намерена: ' + p.image;
+      error.textContent = 'Снимката не е намерена: ' + p.image;
 
       photo.appendChild(error);
     };
@@ -278,7 +273,6 @@ else if (category === 'earrings') {
     target.appendChild(card);
   });
 }
-
 
 // УГОЛЕМЯВАНЕ НА СНИМКИТЕ
 
@@ -310,7 +304,6 @@ function closeImage() {
   document.body.style.overflow = '';
 }
 
-
 // ЗАДЪЛЖИТЕЛНИ ПОЛЕТА
 
 function setRequiredFields() {
@@ -328,15 +321,12 @@ function setRequiredFields() {
   });
 }
 
-
 // СТАРТИРАНЕ
 
 document.addEventListener('DOMContentLoaded', () => {
 
   makeProducts();
-
   renderCart();
-
   setRequiredFields();
 
   const close = $('image-modal-close');
@@ -360,106 +350,109 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
+  // ИЗПРАЩАНЕ НА ПОРЪЧКА
 
+  const form = $('order-form');
 
-  
+  if (form) {
+    form.noValidate = true;
 
-// ИЗПРАЩАНЕ НА ПОРЪЧКА
+    const status = document.createElement('p');
+    status.id = 'order-status';
+    status.style.fontWeight = 'bold';
+    status.style.marginTop = '15px';
+    form.appendChild(status);
 
-const form = $('order-form');
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
 
-if (form) {
-  form.noValidate = true;
-
-  const status = document.createElement('p');
-  status.id = 'order-status';
-  status.style.fontWeight = 'bold';
-  status.style.marginTop = '15px';
-  form.appendChild(status);
-
-  form.addEventListener('submit', async event => {
-    event.preventDefault();
-
-    if (cart.length === 0) {
-      alert('Количката е празна. Добави поне един продукт.');
-      return;
-    }
-
-    if (!form.reportValidity()) return;
-
-    const details = $('order-details');
-    const total = $('order-total');
-    const button = form.querySelector('button[type="submit"]');
-
-    if (!details || !total || !button) {
-      alert('Възникна грешка във формата.');
-      return;
-    }
-
-    details.value =
-      cart.map(item =>
-        `${item.name} (${item.category}) – ${item.quantity} бр. × ${money(item.price)}`
-      ).join('\n') +
-      `\nСтойност на продуктите: ${money(getTotal())}` +
-      `\nДоставка: ${getDeliveryPrice() === 0 ? 'БЕЗПЛАТНА' : money(getDeliveryPrice())}` +
-      `\nКрайна сума: ${money(getFinalTotal())}`;
-
-    total.value = money(getFinalTotal());
-
-    button.disabled = true;
-    button.textContent = 'Изпращане...';
-    status.textContent = 'Моля, изчакайте. Изпращаме поръчката...';
-    status.style.color = '#ffd18b';
-
-    try {
-      const response = await fetch(
-        'https://formsubmit.co/ajax/cvetoluna@gmail.com',
-        {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Accept': 'application/json'
-          },
-          body: JSON.stringify(
-            Object.fromEntries(new FormData(form).entries())
-          )
-        }
-      );
-
-      const result = await response.json();
-
-      if (String(result.success).toLowerCase() !== 'true') {
-        throw new Error(result.message || 'Поръчката не беше приета.');
+      if (cart.length === 0) {
+        alert('Количката е празна. Добави поне един продукт.');
+        return;
       }
 
-      // Изпразваме количката само при успешно изпращане
-      cart = [];
-      saveCart();
-      renderCart();
+      if (!form.reportValidity()) return;
 
-      form.reset();
+      const details = $('order-details');
+      const total = $('order-total');
+      const button = form.querySelector('button[type="submit"]');
 
-      status.innerHTML = `
-  <div class="order-success">
-    <div class="success-icon">✓</div>
-    <h2>ПОРЪЧКАТА Е ИЗПРАТЕНА!</h2>
-    <p>Благодарим Ви, че избрахте Цветолуна! ❤️</p>
-  </div>
-`;
+      if (!details || !total || !button) {
+        alert('Възникна грешка във формата.');
+        return;
+      }
 
-      status.style.color = '#8ee6a0';
+      details.value =
+        cart.map(item =>
+          `${item.name} (${item.category}) – ${item.quantity} бр. × ${money(item.price)}`
+        ).join('\n') +
+        `\nСтойност на продуктите: ${money(getTotal())}` +
+        `\nДоставка: ${getDeliveryPrice() === 0 ? 'БЕЗПЛАТНА' : money(getDeliveryPrice())}` +
+        `\nКрайна сума: ${money(getFinalTotal())}`;
 
-    } catch (error) {
-      status.textContent =
-        'Поръчката не беше изпратена. Моля, опитайте отново.';
+      total.value = money(getFinalTotal());
 
-      status.style.color = '#ff7777';
+      button.disabled = true;
+      button.textContent = 'Изпращане...';
+      status.textContent = 'Моля, изчакайте. Изпращаме поръчката...';
+      status.style.color = '#ffd18b';
 
-      alert('Грешка при изпращането: ' + error.message);
+      try {
+        const response = await fetch(
+          'https://formsubmit.co/ajax/cvetoluna@gmail.com',
+          {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json'
+            },
+            body: JSON.stringify(
+              Object.fromEntries(new FormData(form).entries())
+            )
+          }
+        );
 
-    } finally {
-      button.disabled = false;
-      button.textContent = 'Изпрати поръчката';
+        if (!response.ok) {
+          throw new Error('Грешка при връзката със системата за поръчки.');
+        }
+
+        const result = await response.json();
+
+        if (String(result.success).toLowerCase() !== 'true') {
+          throw new Error(result.message || 'Поръчката не беше приета.');
+        }
+
+        cart = [];
+        saveCart();
+        renderCart();
+        form.reset();
+
+        status.innerHTML = `
+          <div class="order-success">
+            <div class="success-icon">✓</div>
+            <h2>ПОРЪЧКАТА Е ИЗПРАТЕНА!</h2>
+            <p>Благодарим Ви, че избрахте Цветолуна! ❤️</p>
+          </div>
+        `;
+
+        status.style.color = '#8ee6a0';
+
+      } catch (error) {
+        status.textContent =
+          'Поръчката не беше изпратена. Моля, опитайте отново.';
+
+        status.style.color = '#ff7777';
+
+        alert('Грешка при изпращането: ' + error.message);
+
+      } finally {
+        button.disabled = false;
+        button.textContent = 'Изпрати поръчката';
+      }
+    });
+  }
+});
+extContent = 'Изпрати поръчката';
     
   });
 }
