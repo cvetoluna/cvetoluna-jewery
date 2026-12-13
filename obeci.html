@@ -4,7 +4,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Обеци – Цветолуна</title>
+<meta name="description" content="Ръчно изработени обеци от Цветолуна – 3,00 € за чифт.">
+
 <link rel="stylesheet" href="style.css">
 </head>
 
@@ -25,24 +28,37 @@
   </nav>
 </header>
 
-<main class="container">
-  <h1>Обеци</h1>
-  <p>Ръчно изработени обеци – 3,00 € за чифт.</p>
+<div class="shipping-banner">
+  Безплатна доставка при поръчки над 30 €
+</div>
 
-  <div id="product-list" class="products"></div>
+<main class="container">
+
+  <section class="hero">
+    <h1>Колекция „Обеци“</h1>
+    <p>Нежни детайли, които подчертават твоя стил.</p>
+    <p>Ръчно изработени обеци – <strong>3,00 € за чифт</strong>.</p>
+  </section>
+
+  <section class="products-section">
+    <h2>Нашите обеци</h2>
+    <div id="product-list" class="products"></div>
+  </section>
+
 </main>
 
-<button class="floating-cart" onclick="goToCart()">
+<button class="floating-cart" onclick="goToCart()" type="button">
   🛒 Количка (<span id="floating-count">0</span>)
 </button>
 
 <div class="image-modal" id="image-modal">
-  <button id="image-modal-close" type="button">×</button>
-  <img id="modal-image" src="" alt="Уголемена снимка">
-  <div id="modal-caption"></div>
+  <div class="modal-content">
+    <button id="image-modal-close" class="image-modal-close" type="button">×</button>
+    <img id="modal-image" src="" alt="Уголемени обеци">
+    <div id="modal-caption"></div>
+  </div>
 </div>
 
-<script src="./shop.js?v=20261213"></script>
 <footer class="site-footer">
   <p>© 2026 Цветолуна – Ръчно изработени бижута</p>
 
@@ -53,5 +69,8 @@
     <span>f</span> Последвайте ни във Facebook
   </a>
 </footer>
+
+<script src="./shop.js?v=20261213"></script>
+
 </body>
 </html>
