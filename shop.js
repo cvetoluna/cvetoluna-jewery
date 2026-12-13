@@ -203,7 +203,21 @@ function makeProducts() {
       };
     });
   }
+// ОБЕЦИ
 
+else if (category === 'earrings') {
+  products = Array.from({ length: 16 }, (_, i) => {
+    const n = String(i + 1).padStart(2, '0');
+
+    return {
+      id: `o${n}`,
+      name: `Обеци – модел ${n}`,
+      price: 3,
+      image: `./images/obeci${n}.jpg`,
+      category: 'Обеци'
+    };
+  });
+}
   const target = $('product-list');
 
   if (!target) return;
