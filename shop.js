@@ -462,5 +462,4 @@ if (form) {
       button.textContent = 'Изпрати поръчката';
     }
   });
-}
-
+});
