@@ -34,6 +34,7 @@ function getTotal() {
 // ДОСТАВКА
 
 function getDeliveryPrice() {
+  if (cart.length === 0) return 0
   return getTotal() > FREE_DELIVERY_LIMIT ? 0 : DELIVERY_PRICE;
 }
 
