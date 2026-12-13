@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="bg">
 <head>
@@ -19,7 +20,7 @@
     <a href="grivni.html">Гривни</a>
     <a href="kolieta.html">Колиета</a>
     <a href="kluchodarjateli.html">Ключодържатели</a>
- <a href="obeci.html">Обеци</a>
+    <a href="obeci.html">Обеци</a>
   </nav>
 </header>
 
@@ -29,7 +30,7 @@
   <div id="cart-items"></div>
 
   <h2>Общо за плащане: <span id="cart-total">0,00 €</span></h2>
-<div id="cart-summary"></div>
+  <div id="cart-summary"></div>
 
   <p>
     Доставката се извършва с Еконт или Спиди.
@@ -47,11 +48,8 @@
 
     <input type="hidden" name="_template" value="table">
 
-    <input type="hidden" name="Поръчка"
-           id="order-details">
-
-    <input type="hidden" name="Обща сума"
-           id="order-total">
+    <input type="hidden" name="Поръчка" id="order-details">
+    <input type="hidden" name="Обща сума" id="order-total">
 
     <label for="customer-name">Име и фамилия</label>
     <input id="customer-name" type="text"
@@ -84,6 +82,8 @@
     <button type="submit">Изпрати поръчката</button>
   </form>
 
+  <div id="order-status" aria-live="polite"></div>
+
   <p>
     <a href="grivni.html">← Продължи с пазаруването</a>
   </p>
@@ -93,7 +93,8 @@
   🛒 Количка (<span id="floating-count">0</span>)
 </button>
 
-<script src="shop.js"></script>
+<script src="./shop.js?v=20261213"></script>
+
 <footer class="site-footer">
   <p>© 2026 Цветолуна – Ръчно изработени бижута</p>
 
@@ -104,5 +105,6 @@
     <span>f</span> Последвайте ни във Facebook
   </a>
 </footer>
+
 </body>
 </html>
