@@ -1,56 +1,136 @@
+
 <!DOCTYPE html>
 <html lang="bg">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Колиета – Цветолуна</title>
-<link rel="stylesheet" href="style.css">
+
+<title>Колиета – Цветолуна | Ръчно изработени бижута</title>
+
+<meta name="description" content="Разгледайте колекцията от 19 ръчно изработени колиета на Цветолуна.">
+
+<link rel="stylesheet" href="./style.css?v=5">
+
 </head>
 
 <body data-category="necklaces">
 
 <header class="site-header">
+
   <a href="index.html">
     <img src="./images/logo.png" alt="Цветолуна" class="logo">
   </a>
+
+  <p>Красота, създадена с любов</p>
 
   <nav>
     <a href="index.html">Начало</a>
     <a href="grivni.html">Гривни</a>
     <a href="kolieta.html">Колиета</a>
-    <a href="kluchodjarateli.html">Ключодържатели</a>
-   <a href="obeci.html">Обеци</a> 
+    <a href="kluchodarjateli.html">Ключодържатели</a>
+    <a href="obeci.html">Обеци</a>
     <a href="cart.html">Количка</a>
   </nav>
+
 </header>
 
 <main class="container">
-  <h1>Ръчно изработени колиета</h1>
-  <p>Открий своето любимо колие от Цветолуна.</p>
 
-  <div class="products" id="product-list"></div>
+  <div class="shipping-banner">
+    🎁 Безплатна доставка при поръчки над 30 €!
+  </div>
+
+  <section class="hero">
+
+    <p style="color:#d9b879; letter-spacing:3px; font-size:13px;">
+      ЦВЕТОЛУНА • HANDMADE COLLECTION
+    </p>
+
+    <h1>Колекция „Колиета“</h1>
+
+    <p>
+      Нежни акценти, които подчертават твоя стил.
+      Всяко колие е създадено с внимание към детайла.
+    </p>
+
+  </section>
+
+  <section>
+
+    <h2>Открий своето любимо колие</h2>
+
+    <p class="sub">
+      Разгледай всички 19 модела от колекцията.
+    </p>
+
+    <div class="products" id="product-list"></div>
+
+  </section>
+
+  <div class="page-actions">
+    <a class="button-link" href="index.html">
+      ← Обратно към началото
+    </a>
+  </div>
+
 </main>
 
-<button class="floating-cart" onclick="goToCart()">
-  🛒 Количка (<span id="floating-count">0</span>)
+<button
+  class="floating-cart"
+  onclick="goToCart()"
+  type="button"
+>
+  🛒 Количка
+  <span id="floating-count" class="cart-count">0</span>
 </button>
 
 <div class="image-modal" id="image-modal">
-  <button id="image-modal-close" type="button">×</button>
-  <img id="modal-image" src="" alt="Уголемена снимка">
-  <div id="modal-caption"></div>
+
+  <div class="modal-content">
+
+    <button
+      id="image-modal-close"
+      class="image-modal-close"
+      type="button"
+      aria-label="Затвори снимката"
+    >
+      ×
+    </button>
+
+    <img
+      id="modal-image"
+      src=""
+      alt="Уголемена снимка на колие"
+    >
+
+    <div id="modal-caption" class="modal-caption"></div>
+
+  </div>
+
 </div>
 
-<script src="./shop.js?v=20261213"></script>
 <footer class="site-footer">
-  <p>© 2026 Цветолуна – Ръчно изработени бижута</p>
 
-  <a href="https://www.facebook.com/share/1FzrLCqgXr/"
-     target="_blank"
-     rel="noopener noreferrer"
-     class="facebook-link">
+  <strong style="color:#f0d9a8; font-size:20px;">
+    Цветолуна
+  </strong>
+
+  <p>Ръчно изработени бижута с любов.</p>
+
+  <a
+    href="https://www.facebook.com/share/1FzrLCqgXr/"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="facebook-link"
+  >
     <span>f</span> Последвайте ни във Facebook
   </a>
+
+  <p>© 2026 Цветолуна – Всички права запазени</p>
+
 </footer>
+
+<script src="./shop.js?v=20261213"></script>
+
 </body>
 </html>
