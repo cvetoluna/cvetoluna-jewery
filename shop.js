@@ -26,9 +26,7 @@ function money(value) {
 }
 
 function getTotal() {
-  return cart.reduce(
-    (sum, item) => sum + item.price * item.quantity, 0
-  );
+  return cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
 }
 
 // ДОСТАВКА
@@ -45,10 +43,7 @@ function getFinalTotal() {
 // БРОЙ ПРОДУКТИ
 
 function updateCartCount() {
-  const count = cart.reduce(
-    (sum, item) => sum + item.quantity, 0
-  );
-
+  const count = cart.reduce((sum, item) => sum + item.quantity, 0);
   const el = $('floating-count');
   if (el) el.textContent = count;
 }
@@ -100,18 +95,14 @@ function renderCart() {
 
       const name = document.createElement('span');
       name.textContent =
-        `${item.name} × ${item.quantity} – ${
-          money(item.price * item.quantity)
-        }`;
+        `${item.name} × ${item.quantity} – ${money(item.price * item.quantity)}`;
 
       const remove = document.createElement('button');
       remove.type = 'button';
       remove.className = 'remove';
       remove.textContent = 'Премахни';
 
-      remove.addEventListener('click', () => {
-        removeFromCart(item.id);
-      });
+      remove.addEventListener('click', () => removeFromCart(item.id));
 
       line.append(name, remove);
       container.appendChild(line);
@@ -128,18 +119,21 @@ function renderCart() {
   if (!summary) {
     summary = document.createElement('div');
     summary.id = 'cart-summary';
-    totalEl.parentElement.insertAdjacentElement('afterend', summary);
+
+    if (totalEl.parentElement) {
+      totalEl.parentElement.insertAdjacentElement('afterend', summary);
+    }
   }
 
-  summary.innerHTML = `
-    <p>Стойност на продуктите: <strong>${money(subtotal)}</strong></p>
-    <p>Доставка: <strong>${
-      delivery === 0 ? 'БЕЗПЛАТНА' : money(delivery)
-    }</strong></p>
-    <p style="color:#ffd18b;font-weight:bold;">
-      Безплатна доставка над 30 евро!
-    </p>
-  `;
+  if (summary) {
+    summary.innerHTML = `
+      <p>Стойност на продуктите: <strong>${money(subtotal)}</strong></p>
+      <p>Доставка: <strong>${delivery === 0 ? 'БЕЗПЛАТНА' : money(delivery)}</strong></p>
+      <p style="color:#ffd18b;font-weight:bold;">
+        Безплатна доставка над 30 евро!
+      </p>
+    `;
+  }
 
   updateCartCount();
 }
@@ -264,9 +258,7 @@ function makeProducts() {
     button.type = 'button';
     button.textContent = 'Добави в количката';
 
-    button.addEventListener('click', () => {
-      addToCart(p);
-    });
+    button.addEventListener('click', () => addToCart(p));
 
     info.append(name, price, button);
     card.append(photo, info);
@@ -324,7 +316,6 @@ function setRequiredFields() {
 // СТАРТИРАНЕ
 
 document.addEventListener('DOMContentLoaded', () => {
-
   makeProducts();
   renderCart();
   setRequiredFields();
