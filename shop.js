@@ -144,8 +144,6 @@ function makeProducts() {
   const category = document.body.dataset.category;
   let products = [];
 
-  // ГРИВНИ
-
   if (category === 'bracelets') {
     products = Array.from({ length: 104 }, (_, i) => {
       const n = String(i + 1).padStart(2, '0');
@@ -159,8 +157,6 @@ function makeProducts() {
       };
     });
   }
-
-  // КОЛИЕТА
 
   else if (category === 'necklaces') {
     products = Array.from({ length: 19 }, (_, i) => {
@@ -176,8 +172,6 @@ function makeProducts() {
     });
   }
 
-  // КЛЮЧОДЪРЖАТЕЛИ
-
   else if (category === 'keychains') {
     products = Array.from({ length: 9 }, (_, i) => {
       const n = i + 1;
@@ -192,8 +186,6 @@ function makeProducts() {
       };
     });
   }
-
-  // ОБЕЦИ
 
   else if (category === 'earrings') {
     products = Array.from({ length: 16 }, (_, i) => {
@@ -296,21 +288,189 @@ function closeImage() {
   document.body.style.overflow = '';
 }
 
-// ЗАДЪЛЖИТЕЛНИ ПОЛЕТА
+// ИЗИСКВАНИ ПОЛЕТА
 
 function setRequiredFields() {
-  const requiredIds = [
+  const ids = [
     'customer-name',
     'customer-email',
     'customer-phone',
     'courier',
-    'delivery-address'
+    'delivery-type',
+    'office-city',
+    'office-name',
+    'address-city',
+    'postal-code',
+    'address-street'
   ];
 
-  requiredIds.forEach(id => {
+  ids.forEach(id => {
     const field = $(id);
     if (field) field.required = true;
   });
+
+  const notes = $('order-notes');
+  if (notes) notes.required = false;
+
+  const style = document.createElement('style');
+  style.textContent = `
+    #order-form label[for]:not([for="order-notes"])::after {
+      content: " *";
+      color: #ff7777;
+      font-weight: bold;
+    }
+
+    .shop-popup-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.78);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 99999;
+      padding: 20px;
+    }
+
+    .shop-popup {
+      width: 100%;
+      max-width: 390px;
+      background: #291a38;
+      color: #f8f2fb;
+      border: 1px solid #d9b879;
+      border-radius: 18px;
+      padding: 30px 22px;
+      text-align: center;
+      box-shadow: 0 10px 40px rgba(0,0,0,.5);
+    }
+
+    .shop-popup h2 {
+      color: #f0d9a8;
+      margin: 12px 0;
+    }
+
+    .shop-popup p {
+      line-height: 1.6;
+    }
+
+    .shop-popup button {
+      margin-top: 15px;
+      padding: 12px 25px;
+      border: 0;
+      border-radius: 9px;
+      background: #d9b879;
+      color: #21152b;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .shop-popup-icon {
+      font-size: 42px;
+    }
+
+    .shop-popup-spinner {
+      width: 42px;
+      height: 42px;
+      border: 4px solid rgba(255,255,255,.2);
+      border-top-color: #d9b879;
+      border-radius: 50%;
+      margin: 0 auto 15px;
+      animation: shop-spin .8s linear infinite;
+    }
+
+    @keyframes shop-spin {
+      to { transform: rotate(360deg); }
+    }
+  `;
+  document.head.appendChild(style);
+}
+
+// ИЗСКАЧАЩИ ПРОЗОРЦИ
+
+function showPopup(title, message, type = 'error', closable = true) {
+  closePopup();
+
+  const overlay = document.createElement('div');
+  overlay.id = 'shop-popup-overlay';
+  overlay.className = 'shop-popup-overlay';
+
+  let icon = '⚠️';
+
+  if (type === 'success') icon = '✓';
+  if (type === 'loading') icon = '';
+
+  overlay.innerHTML = `
+    <div class="shop-popup" role="alertdialog" aria-modal="true">
+      ${
+        type === 'loading'
+          ? '<div class="shop-popup-spinner"></div>'
+          : `<div class="shop-popup-icon">${icon}</div>`
+      }
+      <h2></h2>
+      <p></p>
+      ${
+        closable
+          ? '<button type="button" id="shop-popup-close">Затвори</button>'
+          : ''
+      }
+    </div>
+  `;
+
+  overlay.querySelector('h2').textContent = title;
+  overlay.querySelector('p').textContent = message;
+
+  document.body.appendChild(overlay);
+  document.body.style.overflow = 'hidden';
+
+  const closeButton = $('shop-popup-close');
+  if (closeButton) closeButton.addEventListener('click', closePopup);
+}
+
+function closePopup() {
+  const popup = $('shop-popup-overlay');
+  if (popup) popup.remove();
+
+  document.body.style.overflow = '';
+}
+
+// ПРОВЕРКА НА ФОРМАТА
+
+function validateOrderForm(form) {
+  const fields = Array.from(
+    form.querySelectorAll('input, select, textarea')
+  );
+
+  for (const field of fields) {
+    if (!field.required || field.disabled) continue;
+
+    if (!field.value.trim()) {
+      const label = form.querySelector(`label[for="${field.id}"]`);
+      const name = label
+        ? label.textContent.replace('*', '').trim()
+        : 'Задължително поле';
+
+      showPopup(
+        'Липсва информация',
+        `Моля, попълнете полето „${name}“.`
+      );
+
+      field.focus();
+      return false;
+    }
+
+    if (!field.checkValidity()) {
+      showPopup(
+        'Невалидни данни',
+        field.type === 'email'
+          ? 'Моля, въведете валиден имейл адрес.'
+          : 'Моля, проверете въведената информация.'
+      );
+
+      field.focus();
+      return false;
+    }
+  }
+
+  return true;
 }
 
 // СТАРТИРАНЕ
@@ -329,9 +489,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (modal) {
     modal.addEventListener('click', event => {
-      if (event.target === modal) {
-        closeImage();
-      }
+      if (event.target === modal) closeImage();
     });
   }
 
@@ -348,26 +506,28 @@ document.addEventListener('DOMContentLoaded', () => {
   if (form) {
     form.noValidate = true;
 
-const status = $('order-status');
-status.style.fontWeight = 'bold';
-status.style.marginTop = '15px';
-
     form.addEventListener('submit', async event => {
       event.preventDefault();
 
       if (cart.length === 0) {
-        alert('Количката е празна. Добави поне един продукт.');
+        showPopup(
+          'Количката е празна',
+          'Добавете поне един продукт, преди да изпратите поръчката.'
+        );
         return;
       }
 
-      if (!form.reportValidity()) return;
+      if (!validateOrderForm(form)) return;
 
       const details = $('order-details');
       const total = $('order-total');
       const button = form.querySelector('button[type="submit"]');
 
       if (!details || !total || !button) {
-        alert('Възникна грешка във формата.');
+        showPopup(
+          'Възникна грешка',
+          'Формата не е заредена правилно. Моля, опитайте отново.'
+        );
         return;
       }
 
@@ -383,8 +543,13 @@ status.style.marginTop = '15px';
 
       button.disabled = true;
       button.textContent = 'Изпращане...';
-      status.textContent = 'Моля, изчакайте. Изпращаме поръчката...';
-      status.style.color = '#ffd18b';
+
+      showPopup(
+        'Моля, изчакайте',
+        'Изпращаме Вашата поръчка. Не затваряйте страницата.',
+        'loading',
+        false
+      );
 
       try {
         const response = await fetch(
@@ -416,23 +581,17 @@ status.style.marginTop = '15px';
         renderCart();
         form.reset();
 
-        status.innerHTML = `
-          <div class="order-success">
-            <div class="success-icon">✓</div>
-            <h2>ПОРЪЧКАТА Е ИЗПРАТЕНА!</h2>
-            <p>Благодарим Ви, че избрахте Цветолуна! ❤️</p>
-          </div>
-        `;
-
-        status.style.color = '#8ee6a0';
+        showPopup(
+          'ПОРЪЧКАТА Е ИЗПРАТЕНА!',
+          'Благодарим Ви, че избрахте Цветолуна! ❤️',
+          'success'
+        );
 
       } catch (error) {
-        status.textContent =
-          'Поръчката не беше изпратена. Моля, опитайте отново.';
-
-        status.style.color = '#ff7777';
-
-        alert('Грешка при изпращането: ' + error.message);
+        showPopup(
+          'Поръчката не беше изпратена',
+          'Възникна проблем при изпращането. Моля, опитайте отново.'
+        );
 
       } finally {
         button.disabled = false;
