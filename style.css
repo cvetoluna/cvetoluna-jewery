@@ -581,3 +581,22 @@ footer {
     max-height: 45vh !important;
   }
 }
+.order-success {
+  text-align: center;
+  padding: 25px 15px;
+  margin-top: 20px;
+  background: #183426;
+  border: 1px solid #55bd83;
+  border-radius: 16px;
+  color: #ffffff;
+}
+
+.success-icon {
+  font-size: 45px;
+  color: #8ee6a0;
+}
+
+.order-success h2 {
+  color: #8ee6a0;
+  font-size: 20px;
+}
