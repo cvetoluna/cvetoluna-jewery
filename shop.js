@@ -348,11 +348,9 @@ document.addEventListener('DOMContentLoaded', () => {
   if (form) {
     form.noValidate = true;
 
-    const status = document.createElement('p');
-    status.id = 'order-status';
-    status.style.fontWeight = 'bold';
-    status.style.marginTop = '15px';
-    form.appendChild(status);
+const status = $('order-status');
+status.style.fontWeight = 'bold';
+status.style.marginTop = '15px';
 
     form.addEventListener('submit', async event => {
       event.preventDefault();
