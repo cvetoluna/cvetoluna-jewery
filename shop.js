@@ -362,15 +362,21 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
   
+
 // ИЗПРАЩАНЕ НА ПОРЪЧКА
 
 const form = $('order-form');
 
 if (form) {
-  // Проверяваме полетата ръчно
   form.noValidate = true;
 
-  form.addEventListener('submit', event => {
+  const status = document.createElement('p');
+  status.id = 'order-status';
+  status.style.fontWeight = 'bold';
+  status.style.marginTop = '15px';
+  form.appendChild(status);
+
+  form.addEventListener('submit', async event => {
     event.preventDefault();
 
     if (cart.length === 0) {
@@ -378,15 +384,14 @@ if (form) {
       return;
     }
 
-    if (!form.reportValidity()) {
-      return;
-    }
+    if (!form.reportValidity()) return;
 
     const details = $('order-details');
     const total = $('order-total');
+    const button = form.querySelector('button[type="submit"]');
 
-    if (!details || !total) {
-      alert('Възникна грешка във формата. Моля, опитай отново.');
+    if (!details || !total || !button) {
+      alert('Възникна грешка във формата.');
       return;
     }
 
@@ -400,9 +405,56 @@ if (form) {
 
     total.value = money(getFinalTotal());
 
-    // Изпращаме формата към FormSubmit
-    HTMLFormElement.prototype.submit.call(form);
+    button.disabled = true;
+    button.textContent = 'Изпращане...';
+    status.textContent = 'Моля, изчакайте. Изпращаме поръчката...';
+    status.style.color = '#ffd18b';
+
+    try {
+      const response = await fetch(
+        'https://formsubmit.co/ajax/cvetoluna@gmail.com',
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify(
+            Object.fromEntries(new FormData(form).entries())
+          )
+        }
+      );
+
+      const result = await response.json();
+
+      if (String(result.success).toLowerCase() !== 'true') {
+        throw new Error(result.message || 'Поръчката не беше приета.');
+      }
+
+      // Изпразваме количката само при успешно изпращане
+      cart = [];
+      saveCart();
+      renderCart();
+
+      form.reset();
+
+      status.textContent =
+        '✓ Благодарим за поръчката! Вашата поръчка е изпратена успешно.';
+
+      status.style.color = '#8ee6a0';
+
+    } catch (error) {
+      status.textContent =
+        'Поръчката не беше изпратена. Моля, опитайте отново.';
+
+      status.style.color = '#ff7777';
+
+      alert('Грешка при изпращането: ' + error.message);
+
+    } finally {
+      button.disabled = false;
+      button.textContent = 'Изпрати поръчката';
+    }
   });
 }
 
-});
