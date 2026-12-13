@@ -452,8 +452,10 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 });
-extContent = 'Изпрати поръчката';
-    
-  });
-}
+      } finally {
+        button.disabled = false;
+        button.textContent = 'Изпрати поръчката';
+      }
+    });
+  }
 });
