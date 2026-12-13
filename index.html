@@ -9,7 +9,7 @@
 
 <meta name="description" content="Открийте красиви ръчно изработени гривни, колиета, обеци и ключодържатели от Цветолуна. Всяко бижу е създадено с любов.">
 
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="./style.css?v=6">
 </head>
 
 <body>
@@ -24,7 +24,7 @@
     >
   </a>
 
-  <p>Красота, създадена с любов</p>
+  <p class="brand-slogan">Красота, създадена с любов</p>
   <p>Уникални бижута, изработени с внимание към всеки детайл</p>
 
 </header>
@@ -44,33 +44,37 @@
     🎁 Безплатна доставка при поръчки над 30 €!
   </div>
 
-  <div class="hero">
+  <section class="hero">
 
-    <p style="color:#d9b879; letter-spacing:3px; font-size:13px;">
-      HANDMADE WITH LOVE
-    </p>
+    <p class="hero-label">HANDMADE WITH LOVE</p>
 
-    <h1>Твоето бижу. Твоята история.</h1>
+    <h1>Твоето бижу.<br>Твоята история.</h1>
 
     <p>
       Открий красотата на ръчно изработените бижута.
       Всяко творение носи своя характер, нежност и индивидуалност.
     </p>
 
-    <div style="margin-top:28px;">
-      <a class="button-link" href="grivni.html">
+    <div class="hero-actions">
+      <a class="button-link" href="#collections">
         Открий колекциите
       </a>
     </div>
 
-  </div>
+    <p class="hero-note">
+      Малки детайли. Специални моменти. Твоята индивидуалност.
+    </p>
 
-  <section>
+  </section>
+
+  <section id="collections" class="collections-section">
+
+    <p class="section-label">ОТКРИЙ СВОЯ СТИЛ</p>
 
     <h2>Нашите колекции</h2>
 
     <p class="sub">
-      Избери своето любимо бижу от колекциите на Цветолуна.
+      Всяко бижу има своя история. Избери това, което разказва твоята.
     </p>
 
     <div class="products">
@@ -81,6 +85,7 @@
           <img
             src="./images/grivna01.jpg"
             alt="Ръчно изработена гривна"
+            loading="lazy"
           >
           <h3>Гривни</h3>
         </a>
@@ -99,6 +104,7 @@
           <img
             src="./images/kolie01.jpg"
             alt="Ръчно изработено колие"
+            loading="lazy"
           >
           <h3>Колиета</h3>
         </a>
@@ -117,6 +123,7 @@
           <img
             src="./images/kluchodarjatel1.jpg"
             alt="Ръчно изработен ключодържател"
+            loading="lazy"
           >
           <h3>Ключодържатели</h3>
         </a>
@@ -135,6 +142,7 @@
           <img
             src="./images/obeci01.jpg"
             alt="Ръчно изработени обеци"
+            loading="lazy"
           >
           <h3>Обеци</h3>
         </a>
@@ -151,13 +159,15 @@
 
   </section>
 
-  <section>
+  <section class="about-section">
+
+    <p class="section-label">НАШАТА ФИЛОСОФИЯ</p>
 
     <h2>Историята на Цветолуна</h2>
 
     <div class="about">
 
-      <p style="text-align:center; color:#f0d9a8; font-size:20px; font-weight:bold;">
+      <p class="about-highlight">
         Всяко бижу започва с идея и се създава с любов.
       </p>
 
@@ -171,16 +181,18 @@
         създадени с внимание към всеки детайл.
       </p>
 
-      <p style="text-align:center;">
+      <p class="contact-text">
         За въпроси и поръчки:
-        <strong style="color:#f0d9a8;">cvetoluna@gmail.com</strong>
+        <a href="mailto:cvetoluna@gmail.com">cvetoluna@gmail.com</a>
       </p>
 
     </div>
 
   </section>
 
-  <section style="text-align:center;">
+  <section class="final-cta">
+
+    <p class="section-label">СПЕЦИАЛНО ЗА ТЕБ</p>
 
     <h2>Намери своето любимо бижу</h2>
 
@@ -189,8 +201,8 @@
       или за любим човек.
     </p>
 
-    <a class="button-link" href="grivni.html">
-      Разгледай всички бижута
+    <a class="button-link" href="#collections">
+      Разгледай всички колекции
     </a>
 
   </section>
@@ -199,9 +211,7 @@
 
 <footer class="site-footer">
 
-  <strong style="color:#f0d9a8; font-size:20px;">
-    Цветолуна
-  </strong>
+  <strong class="footer-brand">Цветолуна</strong>
 
   <p>Ръчно изработени бижута с любов.</p>
 
@@ -221,12 +231,13 @@
 <button
   class="floating-cart"
   onclick="window.location.href='cart.html'"
+  type="button"
 >
   🛒 Количка
   <span class="cart-count" id="floating-count">0</span>
 </button>
 
-<script src="shop.js"></script>
+<script src="./shop.js?v=20261213"></script>
 
 </body>
 </html>
