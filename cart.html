@@ -4,8 +4,55 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Моята количка – Цветолуна</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="./style.css?v=6">
+
+<style>
+.delivery-section {
+  margin: 20px 0;
+  padding: 18px;
+  border: 1px solid rgba(217,184,121,.35);
+  border-radius: 12px;
+  background: rgba(255,255,255,.03);
+}
+
+.delivery-section h3 {
+  color: #f0d9a8;
+  margin-top: 0;
+}
+
+.delivery-section label {
+  display: block;
+  margin: 12px 0 6px;
+}
+
+.delivery-section input,
+.delivery-section select,
+.delivery-section textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid rgba(217,184,121,.4);
+  border-radius: 8px;
+  background: #291a38;
+  color: #f8f2fb;
+  font: inherit;
+}
+
+.delivery-section input::placeholder {
+  color: #c9b9d2;
+}
+
+.delivery-section [hidden] {
+  display: none !important;
+}
+
+.delivery-hint {
+  color: #c9b9d2;
+  font-size: 13px;
+  margin-top: 8px;
+}
+</style>
 </head>
 
 <body>
@@ -25,6 +72,7 @@
 </header>
 
 <main class="container">
+
   <h1>Моята количка</h1>
 
   <div id="cart-items"></div>
@@ -63,23 +111,78 @@
     <input id="customer-phone" type="tel"
            name="Телефон" required>
 
-    <label for="courier">Куриер</label>
-    <select id="courier" name="Куриер" required>
-      <option value="">Избери куриер</option>
-      <option value="Еконт">Еконт</option>
-      <option value="Спиди">Спиди</option>
-    </select>
+    <div class="delivery-section">
 
-    <label for="delivery-address">Адрес или офис за доставка</label>
-    <textarea id="delivery-address"
-              name="Адрес за доставка"
-              required></textarea>
+      <h3>Данни за доставка</h3>
+
+      <label for="courier">Избери куриер</label>
+      <select id="courier" name="Куриер" required>
+        <option value="">Избери куриер</option>
+        <option value="Еконт">Еконт</option>
+        <option value="Спиди">Спиди</option>
+      </select>
+
+      <label for="delivery-type">Начин на доставка</label>
+      <select id="delivery-type" name="Начин на доставка" required disabled>
+        <option value="">Първо избери куриер</option>
+        <option value="До офис">До офис</option>
+        <option value="До личен адрес">До личен адрес</option>
+      </select>
+
+      <div id="office-fields" hidden>
+
+        <h3>Доставка до офис</h3>
+
+        <label for="office-city">Населено място</label>
+        <input id="office-city" name="Населено място за офис"
+               type="text" placeholder="Например: София">
+
+        <label for="office-name">Име или адрес на офиса</label>
+        <input id="office-name" name="Офис на куриера"
+               type="text"
+               placeholder="Име, номер или точен адрес на офиса">
+
+        <p class="delivery-hint">
+          Посочи точния офис, в който желаеш да получиш пратката.
+        </p>
+
+      </div>
+
+      <div id="address-fields" hidden>
+
+        <h3>Доставка до личен адрес</h3>
+
+        <label for="address-city">Населено място</label>
+        <input id="address-city" name="Населено място"
+               type="text" placeholder="Град или село">
+
+        <label for="postal-code">Пощенски код</label>
+        <input id="postal-code" name="Пощенски код"
+               type="text" placeholder="Пощенски код">
+
+        <label for="address-neighborhood">Квартал</label>
+        <input id="address-neighborhood" name="Квартал"
+               type="text" placeholder="Квартал">
+
+        <label for="address-street">Улица и номер</label>
+        <input id="address-street" name="Улица и номер"
+               type="text" placeholder="Улица, номер, блок">
+
+        <label for="address-extra">Вход, етаж, апартамент</label>
+        <input id="address-extra" name="Допълнителни данни за адреса"
+               type="text" placeholder="По желание">
+
+      </div>
+
+    </div>
 
     <label for="order-notes">Допълнителни бележки</label>
     <textarea id="order-notes"
-              name="Бележки"></textarea>
+              name="Бележки"
+              placeholder="Допълнителна информация за поръчката..."></textarea>
 
     <button type="submit">Изпрати поръчката</button>
+
   </form>
 
   <div id="order-status" aria-live="polite"></div>
@@ -87,13 +190,12 @@
   <p>
     <a href="grivni.html">← Продължи с пазаруването</a>
   </p>
+
 </main>
 
-<button class="floating-cart" onclick="goToCart()">
+<button class="floating-cart" onclick="goToCart()" type="button">
   🛒 Количка (<span id="floating-count">0</span>)
 </button>
-
-<script src="./shop.js?v=20261213"></script>
 
 <footer class="site-footer">
   <p>© 2026 Цветолуна – Ръчно изработени бижута</p>
@@ -105,6 +207,60 @@
     <span>f</span> Последвайте ни във Facebook
   </a>
 </footer>
+
+<script>
+const courierSelect = document.getElementById('courier');
+const deliveryType = document.getElementById('delivery-type');
+
+const officeFields = document.getElementById('office-fields');
+const addressFields = document.getElementById('address-fields');
+
+const officeInputs = officeFields.querySelectorAll('input');
+const addressInputs = addressFields.querySelectorAll('input');
+
+function updateDeliveryFields() {
+  const courierChosen = courierSelect.value !== '';
+  const type = deliveryType.value;
+
+  deliveryType.disabled = !courierChosen;
+
+  officeFields.hidden = type !== 'До офис';
+  addressFields.hidden = type !== 'До личен адрес';
+
+  officeInputs.forEach(input => {
+    input.required = type === 'До офис';
+    input.disabled = type !== 'До офис';
+  });
+
+  addressInputs.forEach(input => {
+    const optional = input.id === 'address-extra';
+
+    input.required = type === 'До личен адрес' && !optional;
+    input.disabled = type !== 'До личен адрес';
+  });
+}
+
+courierSelect.addEventListener('change', () => {
+  deliveryType.value = '';
+  deliveryType.disabled = courierSelect.value === '';
+
+  deliveryType.options[0].text = courierSelect.value
+    ? 'Избери начин на доставка'
+    : 'Първо избери куриер';
+
+  updateDeliveryFields();
+});
+
+deliveryType.addEventListener('change', updateDeliveryFields);
+
+document.getElementById('order-form').addEventListener('reset', () => {
+  setTimeout(updateDeliveryFields, 0);
+});
+
+updateDeliveryFields();
+</script>
+
+<script src="./shop.js?v=20261213"></script>
 
 </body>
 </html>
