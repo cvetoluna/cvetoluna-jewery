@@ -439,8 +439,13 @@ if (form) {
 
       form.reset();
 
-      status.textContent =
-        '✓ Благодарим за поръчката! Вашата поръчка е изпратена успешно.';
+      status.innerHTML = `
+  <div class="order-success">
+    <div class="success-icon">✓</div>
+    <h2>ПОРЪЧКАТА Е ИЗПРАТЕНА!</h2>
+    <p>Благодарим Ви, че избрахте Цветолуна! ❤️</p>
+  </div>
+`;
 
       status.style.color = '#8ee6a0';
 
