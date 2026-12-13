@@ -460,6 +460,7 @@ if (form) {
     } finally {
       button.disabled = false;
       button.textContent = 'Изпрати поръчката';
-    }
+    
   });
+}
 });
