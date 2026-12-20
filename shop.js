@@ -4,6 +4,7 @@ const $ = id => document.getElementById(id);
 const CART_KEY = 'cvetoluna_cart_v1';
 const DELIVERY_PRICE = 4.50;
 const FREE_DELIVERY_LIMIT = 30;
+const PRODUCTS_PER_PAGE = 30;
 
 function loadCart() {
   try {
@@ -101,7 +102,6 @@ function renderCart() {
       remove.type = 'button';
       remove.className = 'remove';
       remove.textContent = 'Премахни';
-
       remove.addEventListener('click', () => removeFromCart(item.id));
 
       line.append(name, remove);
@@ -138,7 +138,7 @@ function renderCart() {
   updateCartCount();
 }
 
-// ЗАРЕЖДАНЕ НА ПРОДУКТИТЕ
+// ЗАРЕЖДАНЕ НА ПРОДУКТИТЕ И СТРАНИЦИРАНЕ
 
 function makeProducts() {
   const category = document.body.dataset.category;
@@ -204,58 +204,187 @@ function makeProducts() {
   const target = $('product-list');
   if (!target) return;
 
-  target.innerHTML = '';
+  let pagination = $('product-pagination');
 
-  products.forEach(p => {
-    const card = document.createElement('article');
-    card.className = 'card';
+  if (!pagination) {
+    pagination = document.createElement('div');
+    pagination.id = 'product-pagination';
+    target.insertAdjacentElement('afterend', pagination);
+  }
 
-    const photo = document.createElement('div');
-    photo.className = 'photo';
+  if (!$('product-pagination-style')) {
+    const style = document.createElement('style');
+    style.id = 'product-pagination-style';
 
-    const img = document.createElement('img');
-    img.src = p.image;
-    img.alt = p.name;
-    img.loading = 'lazy';
+    style.textContent = `
+      #product-pagination {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 9px;
+        margin: 30px 0;
+        padding: 10px;
+      }
 
-    img.addEventListener('click', function () {
-      if (this.naturalWidth > 0) {
-        openImage(this.src, this.alt);
+      #product-pagination button {
+        min-width: 42px;
+        padding: 11px 14px;
+        border: 1px solid #d9b879;
+        border-radius: 8px;
+        background: #321b43;
+        color: #f8eafa;
+        font-weight: bold;
+        cursor: pointer;
+      }
+
+      #product-pagination button.active {
+        background: #d9b879;
+        color: #21152b;
+      }
+
+      #product-pagination button:disabled {
+        opacity: .4;
+        cursor: not-allowed;
+      }
+
+      #product-pagination .page-info {
+        width: 100%;
+        text-align: center;
+        color: #f8eafa;
+        font-size: 14px;
+        margin-bottom: 5px;
+      }
+    `;
+
+    document.head.appendChild(style);
+  }
+
+  const totalPages = Math.ceil(products.length / PRODUCTS_PER_PAGE);
+  let currentPage = 1;
+
+  function showPage(page) {
+    currentPage = page;
+    target.innerHTML = '';
+
+    const start = (currentPage - 1) * PRODUCTS_PER_PAGE;
+    const visibleProducts = products.slice(
+      start,
+      start + PRODUCTS_PER_PAGE
+    );
+
+    visibleProducts.forEach(p => {
+      const card = document.createElement('article');
+      card.className = 'card';
+
+      const photo = document.createElement('div');
+      photo.className = 'photo';
+
+      const img = document.createElement('img');
+      img.src = p.image;
+      img.alt = p.name;
+      img.loading = 'lazy';
+
+      img.addEventListener('click', function () {
+        if (this.naturalWidth > 0) {
+          openImage(this.src, this.alt);
+        }
+      });
+
+      img.onerror = function () {
+        this.remove();
+
+        const error = document.createElement('div');
+        error.className = 'image-error';
+        error.textContent = 'Снимката не е намерена: ' + p.image;
+
+        photo.appendChild(error);
+      };
+
+      photo.appendChild(img);
+
+      const info = document.createElement('div');
+      info.className = 'info';
+
+      const name = document.createElement('h3');
+      name.textContent = p.name;
+
+      const price = document.createElement('div');
+      price.className = 'price';
+      price.textContent = money(p.price) + ' / брой';
+
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = 'Добави в количката';
+
+      button.addEventListener('click', () => addToCart(p));
+
+      info.append(name, price, button);
+      card.append(photo, info);
+      target.appendChild(card);
+    });
+
+    renderPagination();
+  }
+
+  function renderPagination() {
+    pagination.innerHTML = '';
+
+    if (totalPages <= 1) return;
+
+    const info = document.createElement('div');
+    info.className = 'page-info';
+    info.textContent =
+      `Страница ${currentPage} от ${totalPages} · Общо ${products.length} артикула`;
+
+    pagination.appendChild(info);
+
+    const previous = document.createElement('button');
+    previous.type = 'button';
+    previous.textContent = 'Предишна';
+    previous.disabled = currentPage === 1;
+    previous.addEventListener('click', () => {
+      if (currentPage > 1) {
+        showPage(currentPage - 1);
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
     });
 
-    img.onerror = function () {
-      this.remove();
+    pagination.appendChild(previous);
 
-      const error = document.createElement('div');
-      error.className = 'image-error';
-      error.textContent = 'Снимката не е намерена: ' + p.image;
+    for (let i = 1; i <= totalPages; i++) {
+      const pageButton = document.createElement('button');
+      pageButton.type = 'button';
+      pageButton.textContent = i;
 
-      photo.appendChild(error);
-    };
+      if (i === currentPage) {
+        pageButton.className = 'active';
+        pageButton.setAttribute('aria-current', 'page');
+      }
 
-    photo.appendChild(img);
+      pageButton.addEventListener('click', () => {
+        showPage(i);
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
 
-    const info = document.createElement('div');
-    info.className = 'info';
+      pagination.appendChild(pageButton);
+    }
 
-    const name = document.createElement('h3');
-    name.textContent = p.name;
+    const next = document.createElement('button');
+    next.type = 'button';
+    next.textContent = 'Следваща';
+    next.disabled = currentPage === totalPages;
+    next.addEventListener('click', () => {
+      if (currentPage < totalPages) {
+        showPage(currentPage + 1);
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
 
-    const price = document.createElement('div');
-    price.className = 'price';
-    price.textContent = money(p.price) + ' / брой';
+    pagination.appendChild(next);
+  }
 
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.textContent = 'Добави в количката';
-
-    button.addEventListener('click', () => addToCart(p));
-
-    info.append(name, price, button);
-    card.append(photo, info);
-    target.appendChild(card);
-  });
+  showPage(1);
 }
 
 // УГОЛЕМЯВАНЕ НА СНИМКИТЕ
@@ -313,6 +442,7 @@ function setRequiredFields() {
   if (notes) notes.required = false;
 
   const style = document.createElement('style');
+
   style.textContent = `
     #order-form label[for]:not([for="order-notes"])::after {
       content: " *";
@@ -381,6 +511,7 @@ function setRequiredFields() {
       to { transform: rotate(360deg); }
     }
   `;
+
   document.head.appendChild(style);
 }
 
