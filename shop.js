@@ -144,8 +144,10 @@ function makeProducts() {
   const category = document.body.dataset.category;
   let products = [];
 
+  // ГРИВНИ – 127 МОДЕЛА
+
   if (category === 'bracelets') {
-    products = Array.from({ length: 104 }, (_, i) => {
+    products = Array.from({ length: 127 }, (_, i) => {
       const n = String(i + 1).padStart(2, '0');
 
       return {
@@ -157,6 +159,8 @@ function makeProducts() {
       };
     });
   }
+
+  // КОЛИЕТА – 19 МОДЕЛА
 
   else if (category === 'necklaces') {
     products = Array.from({ length: 19 }, (_, i) => {
@@ -171,6 +175,8 @@ function makeProducts() {
       };
     });
   }
+
+  // КЛЮЧОДЪРЖАТЕЛИ – 9 МОДЕЛА
 
   else if (category === 'keychains') {
     products = Array.from({ length: 9 }, (_, i) => {
@@ -187,6 +193,8 @@ function makeProducts() {
     });
   }
 
+  // ОБЕЦИ – 16 МОДЕЛА
+
   else if (category === 'earrings') {
     products = Array.from({ length: 16 }, (_, i) => {
       const n = String(i + 1).padStart(2, '0');
@@ -197,6 +205,22 @@ function makeProducts() {
         price: 3,
         image: `./images/obeci${n}.jpg`,
         category: 'Обеци'
+      };
+    });
+  }
+
+  // МАРТЕНИЦИ – 11 МОДЕЛА
+
+  else if (category === 'martenitsi') {
+    products = Array.from({ length: 11 }, (_, i) => {
+      const n = String(i + 1).padStart(2, '0');
+
+      return {
+        id: `m${n}`,
+        name: `Мартеница – модел ${n}`,
+        price: 3,
+        image: `./images/martenitza${n}.jpg`,
+        category: 'Мартеници'
       };
     });
   }
@@ -343,6 +367,7 @@ function makeProducts() {
     previous.type = 'button';
     previous.textContent = 'Предишна';
     previous.disabled = currentPage === 1;
+
     previous.addEventListener('click', () => {
       if (currentPage > 1) {
         showPage(currentPage - 1);
@@ -374,6 +399,7 @@ function makeProducts() {
     next.type = 'button';
     next.textContent = 'Следваща';
     next.disabled = currentPage === totalPages;
+
     next.addEventListener('click', () => {
       if (currentPage < totalPages) {
         showPage(currentPage + 1);
