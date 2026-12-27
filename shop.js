@@ -144,11 +144,11 @@ function makeProducts() {
   const category = document.body.dataset.category;
   let products = [];
 
-  // ГРИВНИ – 127 МОДЕЛА
+  // ГРИВНИ – 133 МОДЕЛА, НОВИТЕ ПЪРВИ
 
   if (category === 'bracelets') {
-    products = Array.from({ length: 127 }, (_, i) => {
-      const n = String(i + 1).padStart(2, '0');
+    products = Array.from({ length: 133 }, (_, i) => {
+      const n = String(133 - i).padStart(2, '0');
 
       return {
         id: `g${n}`,
@@ -193,11 +193,11 @@ function makeProducts() {
     });
   }
 
-  // ОБЕЦИ – 16 МОДЕЛА
+  // ОБЕЦИ – 27 МОДЕЛА, НОВИТЕ ПЪРВИ
 
   else if (category === 'earrings') {
-    products = Array.from({ length: 16 }, (_, i) => {
-      const n = String(i + 1).padStart(2, '0');
+    products = Array.from({ length: 27 }, (_, i) => {
+      const n = String(27 - i).padStart(2, '0');
 
       return {
         id: `o${n}`,
