@@ -30,8 +30,6 @@ function getTotal() {
   return cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
 }
 
-// ДОСТАВКА
-
 function getDeliveryPrice() {
   if (cart.length === 0) return 0;
   return getTotal() > FREE_DELIVERY_LIMIT ? 0 : DELIVERY_PRICE;
@@ -40,8 +38,6 @@ function getDeliveryPrice() {
 function getFinalTotal() {
   return getTotal() + getDeliveryPrice();
 }
-
-// БРОЙ ПРОДУКТИ
 
 function updateCartCount() {
   const count = cart.reduce((sum, item) => sum + item.quantity, 0);
@@ -52,8 +48,6 @@ function updateCartCount() {
 function goToCart() {
   window.location.href = 'cart.html';
 }
-
-// ДОБАВЯНЕ В КОЛИЧКАТА
 
 function addToCart(product) {
   const found = cart.find(item => item.id === product.id);
@@ -73,8 +67,6 @@ function removeFromCart(id) {
   saveCart();
   renderCart();
 }
-
-// ПОКАЗВАНЕ НА КОЛИЧКАТА
 
 function renderCart() {
   const container = $('cart-items');
@@ -138,17 +130,17 @@ function renderCart() {
   updateCartCount();
 }
 
-// ЗАРЕЖДАНЕ НА ПРОДУКТИТЕ И СТРАНИЦИРАНЕ
+// ПРОДУКТИ И СТРАНИЦИРАНЕ
 
 function makeProducts() {
   const category = document.body.dataset.category;
   let products = [];
 
-  // ГРИВНИ – 133 МОДЕЛА, НОВИТЕ ПЪРВИ
+  // ГРИВНИ – 142 МОДЕЛА, НОВИТЕ ПЪРВИ
 
   if (category === 'bracelets') {
-    products = Array.from({ length: 133 }, (_, i) => {
-      const n = String(133 - i).padStart(2, '0');
+    products = Array.from({ length: 142 }, (_, i) => {
+      const n = String(142 - i).padStart(2, '0');
 
       return {
         id: `g${n}`,
@@ -193,11 +185,11 @@ function makeProducts() {
     });
   }
 
-  // ОБЕЦИ – 27 МОДЕЛА, НОВИТЕ ПЪРВИ
+  // ОБЕЦИ – 45 МОДЕЛА, НОВИТЕ ПЪРВИ
 
   else if (category === 'earrings') {
-    products = Array.from({ length: 27 }, (_, i) => {
-      const n = String(27 - i).padStart(2, '0');
+    products = Array.from({ length: 45 }, (_, i) => {
+      const n = String(45 - i).padStart(2, '0');
 
       return {
         id: `o${n}`,
@@ -443,7 +435,7 @@ function closeImage() {
   document.body.style.overflow = '';
 }
 
-// ИЗИСКВАНИ ПОЛЕТА
+// ЗАДЪЛЖИТЕЛНИ ПОЛЕТА И СТИЛОВЕ
 
 function setRequiredFields() {
   const ids = [
